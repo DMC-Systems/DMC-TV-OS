@@ -9,7 +9,7 @@
 
 **Streaming · Gaming · Entertainment for Nintendo Switch**
 
-[Download](https://github.com/DMC-Systems/DMC-TV-OS/releases/tag/v1.4) · [Installation](SD-Karte/ANLEITUNG.md) · [Features](#interface) · [Changelog](Documentation/CHANGELOG.md)
+[Download](https://github.com/DMC-Systems/DMC-TV-OS/releases/tag/v1.4) · [Installation](SD-Karte/ANLEITUNG.md) · [Features](#interface) · [Screenshots](Documentation/GALLERY.md) · [Changelog](Documentation/CHANGELOG.md)
 
 | Version | Platform | Base |
 | :---: | :---: | :---: |
@@ -19,7 +19,9 @@
 
 DMC TV OS turns an **unpatched Nintendo Switch V1** into a streaming and gaming device for your TV. It combines a custom TV interface and apps built on [LineageOS 22.2 for nx_tab](https://wiki.lineageos.org/devices/nx_tab/) (Android 15), booting from the SD card through [Hekate](https://github.com/CTCaer/hekate). The system runs entirely from the SD card, leaving the Switch's internal storage untouched when following the installation guide.
 
-![Profile selection](Documentation/profile_vorschau.png)
+![DMC TV OS home screen](Documentation/Screenshots/01-home.png)
+
+[Explore the full screenshot gallery](Documentation/GALLERY.md)
 
 ## Installation
 
@@ -29,6 +31,10 @@ DMC TV OS turns an **unpatched Nintendo Switch V1** into a streaming and gaming 
 There is no ISO. The included script downloads Hekate, LineageOS and Google Apps directly from their official sources and checks their checksums. **Back up your SD card before installation.**
 
 ## Interface
+
+| Profile selection | App library |
+| :---: | :---: |
+| [![Profile selection](Documentation/Screenshots/02-profiles.png)](Documentation/Screenshots/02-profiles.png) | [![App library](Documentation/Screenshots/03-app-library.png)](Documentation/Screenshots/03-app-library.png) |
 
 - Home screen with large tiles, favorites, recently used apps and search
 - “Who's watching?” profile selection for up to six users, each with individual favorites and appearance; installed apps and accounts are shared
@@ -43,6 +49,8 @@ Streaming apps such as Netflix, Disney+, Prime Video, YouTube, Twitch, Crunchyro
 
 ## DMC Stream
 
+![DMC Stream category selection](Documentation/Screenshots/04-dmc-stream.png)
+
 <img src="Assets/AppIcons/dmcstream.png" alt="DMC Stream" width="72" align="right">
 
 A dedicated TV-friendly browser for movies, series and anime. Three large tiles open your preferred websites. ARD, ZDF and Crunchyroll are configured by default; every address can be changed. DMC Stream does not supply films or series.
@@ -56,6 +64,8 @@ A dedicated TV-friendly browser for movies, series and anime. Three large tiles 
 - Automatic page reload when connectivity returns
 
 ## DMC GameMapper
+
+![GameMapper settings](Documentation/Screenshots/06-gamemapper.png)
 
 Play touch-based Android games using a controller. Map buttons and sticks to simultaneous touch inputs.
 
@@ -130,6 +140,14 @@ Known limitations:
 - LineageOS system updates remove the add-on. Reinstall `DMC-TV-OS-Addon.zip` through recovery afterward.
 - The GameMapper touch service runs in the SELinux `su` domain because LineageOS does not provide a dedicated domain.
 - The current app interface and the original installation archive use German labels.
+
+## More screenshots
+
+| Media library | Quick menu |
+| :---: | :---: |
+| [![Media library](Documentation/Screenshots/05-media-library.png)](Documentation/Screenshots/05-media-library.png) | [![Quick menu](Documentation/Screenshots/07-quick-menu.png)](Documentation/Screenshots/07-quick-menu.png) |
+
+[View all screenshots at full size](Documentation/GALLERY.md).
 
 ## Documentation
 
