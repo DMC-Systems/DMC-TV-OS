@@ -1,57 +1,57 @@
-# Selbst bauen
+# Building from source
 
-Gebaut wird unter Windows. Ohne Änderungen am Code brauchst du das nicht, nimm dann das fertige Paket aus den Releases.
+Builds are performed on Windows. If you have not modified the source, use the prebuilt release package.
 
-## Werkzeuge
+## Tools
 
-Lege einen Ordner `Tools` neben die Projektdateien oder setze die Umgebungsvariable `DMC_TOOLS` auf einen anderen Ordner.
+Create a Tools directory next to the project files, or set the DMC_TOOLS environment variable to another directory.
 
-| Werkzeug | Version | Ort in `Tools` |
+| Tool | Version | Location in Tools |
 | --- | --- | --- |
-| [Eclipse Temurin JDK](https://adoptium.net) | 17 | `jdk17` |
-| [Gradle](https://gradle.org/releases/) | 9.9.4 | `gradle` |
-| [Android SDK](https://developer.android.com/studio#command-line-tools-only) | Platform 35, Build-Tools 36, NDK 28.2.13676358 | `android-sdk` |
-| [Python](https://www.python.org) mit Pillow und cryptography | 3.13 | System |
+| [Eclipse Temurin JDK](https://adoptium.net) | 17 | jdk17 |
+| [Gradle](https://gradle.org/releases/) | 9.9.4 | gradle |
+| [Android SDK](https://developer.android.com/studio#command-line-tools-only) | Platform 35, Build-Tools 36, NDK 28.2.13676358 | android-sdk |
+| [Python](https://www.python.org) with Pillow and cryptography | 3.13 | System |
 
-## Eigener Signaturschlüssel
+## Your own signing key
 
-Der Schlüssel der offiziellen Apps ist nicht enthalten. Erzeuge einmalig einen eigenen und gib ihn nie weiter. Beide Dateien stehen in `.gitignore`.
+The official app signing key is not included. Generate your own once and never share it. Both files are in .gitignore.
 
-1. Passwort als einzige Zeile in `System/Configuration/dmc-release.pass` speichern.
-2. Schlüssel mit demselben Passwort erzeugen:
+1. Save your password as the only line in System/Configuration/dmc-release.pass.
+2. Generate the key using the same password:
 
 ```powershell
-& "$env:DMC_TOOLS\jdk17\bin\keytool.exe" -genkeypair -keystore System\Configuration\dmc-release.jks -alias dmc -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Mein DMC TV OS"
+& "$env:DMC_TOOLS\jdk17\bin\keytool.exe" -genkeypair -keystore System\Configuration\dmc-release.jks -alias dmc -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=My DMC TV OS"
 ```
 
-Apps mit deinem Schlüssel lassen sich nicht über die offiziellen Apps installieren. Entferne die offiziellen vorher.
+Apps signed with your key cannot be installed over official builds. Uninstall official apps first.
 
-## Bauen
+## Build
 
-1. [MindTheGapps 15 arm64](https://github.com/MindTheGapps/15.0.0-arm64/releases) laden. Daraus wird nur das Hilfsprogramm `toybox` verwendet.
-2. `BUILD_ALL.bat PFAD\MindTheGapps-….zip` starten. Ergebnis: Apps in `Build\APK` und Add-on in `Build\Release\DMC-TV-OS-Addon-1.4.zip`.
-3. Add-on nach `SD-Karte\Dateien\DMC-TV-OS-Addon.zip` kopieren und der [Anleitung](../SD-Karte/ANLEITUNG.md) folgen, oder die APKs mit `adb install -r` aufspielen. Den Ordner `SD-Karte\Dateien` ergänzt du mit den Dateien aus `System\Configuration\hekate`.
+1. Download [MindTheGapps 15 arm64](https://github.com/MindTheGapps/15.0.0-arm64/releases). Only its toybox utility is used.
+2. Run BUILD_ALL.bat PATH\MindTheGapps-….zip. Outputs: apps in Build\APK and add-on at Build\Release\DMC-TV-OS-Addon-1.4.zip.
+3. Copy the add-on to SD-Karte\Dateien\DMC-TV-OS-Addon.zip and follow the [installation guide](../SD-Karte/ANLEITUNG.md), or install APKs using adb install -r. Populate SD-Karte\Dateien with files from System\Configuration\hekate.
 
 ## RetroDMC
 
-1. `python Scripts\retro_downloads.py` lädt Emulator-Kerne und Datenbanken nach `Downloads\retro` (über 200 MB).
-2. `BUILD_RETRODMC.bat` baut `Build\APK\RetroDMC.apk`.
-3. Mit `adb install -r Build\APK\RetroDMC.apk` installieren oder beim Add-on `--retro` angeben: `python Source\SystemIntegration\build_addon.py PFAD\MindTheGapps-….zip --retro`. Das Add-on leitet dann auch Port 445 für die Netzwerkfreigabe um.
+1. Run python Scripts\retro_downloads.py to download cores and databases to Downloads\retro (over 200 MB).
+2. Run BUILD_RETRODMC.bat to build Build\APK\RetroDMC.apk.
+3. Install with adb install -r Build\APK\RetroDMC.apk, or include it with python Source\SystemIntegration\build_addon.py PATH\MindTheGapps-….zip --retro. The add-on also forwards port 445 for network sharing.
 
-Die Kerne kommen aus dem täglichen Build von libretro. Neuere Fassungen können sich anders verhalten. Lizenzen: [THIRD_PARTY.md](../THIRD_PARTY.md).
+Cores come from libretro daily builds. Newer builds may behave differently. See [third-party licenses](../THIRD_PARTY.md).
 
-## Updates über WLAN
+## Wi-Fi updates
 
-`python Scripts\build_update_service.py` erzeugt deinen eigenen Update-Schlüssel und den Dienst, `SETUP_WLAN_UPDATE.bat` richtet ihn per USB ein. Siehe [WLAN_UPDATE.md](WLAN_UPDATE.md). Das Release-Paket enthält diesen Dienst absichtlich nicht: Er hat Root-Rechte, und wer den Schlüssel hat, kontrolliert das Gerät.
+python Scripts\build_update_service.py creates your own update key and service. SETUP_WLAN_UPDATE.bat installs it over USB. See [Wi-Fi updates](WLAN_UPDATE.md). The release intentionally excludes this service because it has root privileges and the key holder controls the device.
 
-## Module
+## Modules
 
-- `Source/Common`: Design, Tastenbelegung, Fehlerprotokoll
-- `Source/Launcher`: DMC TV OS mit Fernbedienungs-Server und GameMapper
-- `Source/DMCStream`: DMC Stream
-- `Source/DMCRemote`: Android-App der Fernbedienung, wird in den Launcher eingebettet
-- `Source/TouchService`: Touch-Dienst `dmc_touchd` (C)
-- `Source/UpdateService`: Dienst für WLAN-Updates (C und Java)
-- `Source/RetroDMC`: RetroDMC mit eigener libretro-Laufzeit (C++)
-- `Source/SystemIntegration`: Add-on für die Recovery
-- `Source/TouchTest`: Testspiel für den Emulator
+- Source/Common: design, button mapping and error logging
+- Source/Launcher: DMC TV OS, remote server and GameMapper
+- Source/DMCStream: DMC Stream
+- Source/DMCRemote: Android remote app embedded in the launcher
+- Source/TouchService: dmc_touchd touch service (C)
+- Source/UpdateService: Wi-Fi update service (C and Java)
+- Source/RetroDMC: RetroDMC, custom libretro runtime (C++)
+- Source/SystemIntegration: recovery add-on
+- Source/TouchTest: emulator test game

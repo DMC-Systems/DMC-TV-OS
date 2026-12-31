@@ -7,148 +7,147 @@
 
 # DMC TV OS
 
-**Streaming · Gaming · Entertainment für Nintendo Switch**
+**Streaming · Gaming · Entertainment for Nintendo Switch**
 
-[Download](https://github.com/DMC-Systems/DMC-TV-OS/releases/tag/v1.4) · [Installation](SD-Karte/ANLEITUNG.md) · [Features](#oberfläche) · [Changelog](Documentation/CHANGELOG.md)
+[Download](https://github.com/DMC-Systems/DMC-TV-OS/releases/tag/v1.4) · [Installation](SD-Karte/ANLEITUNG.md) · [Features](#interface) · [Changelog](Documentation/CHANGELOG.md)
 
-| Version | Plattform | Basis |
+| Version | Platform | Base |
 | :---: | :---: | :---: |
 | 1.4 | Nintendo Switch V1 (HAC-001) | LineageOS 22.2 / Android 15 |
 
 </div>
 
-DMC TV OS macht aus einer **ungepatchten Nintendo Switch V1** ein Streaming- und Gaming-Gerät für den Fernseher. Es besteht aus einer eigenen Oberfläche und eigenen Apps auf Basis von LineageOS 22.2 (Android 15, [nx_tab](https://wiki.lineageos.org/devices/nx_tab/)) und startet über [Hekate](https://github.com/CTCaer/hekate) von der SD-Karte. Das System läuft komplett von der SD-Karte, der interne Speicher bleibt unberührt.
+DMC TV OS turns an **unpatched Nintendo Switch V1** into a streaming and gaming device for your TV. It combines a custom TV interface and apps built on [LineageOS 22.2 for nx_tab](https://wiki.lineageos.org/devices/nx_tab/) (Android 15), booting from the SD card through [Hekate](https://github.com/CTCaer/hekate). The system runs entirely from the SD card, leaving the Switch's internal storage untouched when following the installation guide.
 
-*English: A TV-style launcher and app set for LineageOS 22.2 on an unpatched Nintendo Switch V1. Interface and docs are in German.*
+![Profile selection](Documentation/profile_vorschau.png)
 
-![Profilauswahl](Documentation/profile_vorschau.png)
+## Installation
 
-## Installieren
+1. Download and extract [DMC-TV-OS-1.4.zip](https://github.com/DMC-Systems/DMC-TV-OS/releases/download/v1.4/DMC-TV-OS-1.4.zip).
+2. Follow the [installation guide](SD-Karte/ANLEITUNG.md) to prepare the SD card, partition it in Hekate and install the system over USB.
 
-1. `DMC-TV-OS-1.4.zip` aus den **Releases** laden und entpacken.
-2. [ANLEITUNG.md](SD-Karte/ANLEITUNG.md) folgen: SD-Karte vorbereiten, in Hekate aufteilen, System per USB installieren.
+There is no ISO. The included script downloads Hekate, LineageOS and Google Apps directly from their official sources and checks their checksums. **Back up your SD card before installation.**
 
-Es gibt keine ISO. Hekate, LineageOS und Google Apps lädt das beiliegende Skript direkt von den offiziellen Quellen und prüft die Prüfsummen.
+## Interface
 
-## Oberfläche
+- Home screen with large tiles, favorites, recently used apps and search
+- “Who's watching?” profile selection for up to six users, each with individual favorites and appearance; installed apps and accounts are shared
+- Customizable wallpaper, accent color and tile size
+- Media library for local and USB movies, series and music
+- Built-in network, Bluetooth, display, sound, controller and application settings
+- Power menu with standby, restart and shutdown
+- Controller-friendly on-screen keyboard for all apps
+- Custom logo and boot animation
 
-- Startbildschirm mit großen Kacheln, Favoriten, zuletzt verwendeten Apps und Suche
-- Profilauswahl „Wer schaut?“ mit bis zu sechs Benutzern. Jeder hat eigene Favoriten und ein eigenes Design; Apps und Anmeldungen gelten für alle.
-- Hintergrund, Akzentfarbe und Kachelgröße einstellbar
-- Mediathek für Filme, Serien und Musik vom Gerät oder USB-Speicher
-- Eigene Einstellungen für Netzwerk, Bluetooth, Bild, Ton, Controller und Apps
-- Power-Menü mit Standby, Neustart und Herunterfahren
-- Bildschirmtastatur für den Controller, die in allen Apps funktioniert
-- Eigenes Logo und eigene Startanimation
-
-Streaming-Apps wie Netflix, Disney+, Prime Video, YouTube, Twitch, Crunchyroll oder Spotify installierst du aus dem Google Play Store. Ob und in welcher Auflösung ein Dienst läuft, hängt vom Anbieter ab.
+Streaming apps such as Netflix, Disney+, Prime Video, YouTube, Twitch, Crunchyroll and Spotify can be installed from the Google Play Store when available. Playback and resolution depend on each service.
 
 ## DMC Stream
 
 <img src="Assets/AppIcons/dmcstream.png" alt="DMC Stream" width="72" align="right">
 
-DMC Stream ist ein eigener Browser für Filme, Serien und Anime, gemacht für den Fernseher. Drei große Kacheln führen direkt zu deinen Webseiten. Voreingestellt sind ARD, ZDF und Crunchyroll; jede Adresse lässt sich ändern. DMC Stream enthält selbst keine Filme oder Serien.
+A dedicated TV-friendly browser for movies, series and anime. Three large tiles open your preferred websites. ARD, ZDF and Crunchyroll are configured by default; every address can be changed. DMC Stream does not supply films or series.
 
-- Videos im Vollbild
-- Werbe- und Trackerfilter mit Zähler
-- Popup-Sperre
-- Verlauf und Fortsetzen der letzten Sitzung
-- Verwaltung von Cookies und Webseitendaten
-- Bedienung mit Controller und Touch
-- Automatisches Neuladen einer Seite, sobald das Internet wieder da ist
+- Full-screen video
+- Ad and tracker filtering with counter
+- Pop-up blocking
+- History and session restore
+- Cookie and website data management
+- Controller and touchscreen navigation
+- Automatic page reload when connectivity returns
 
 ## DMC GameMapper
 
-Mit dem GameMapper spielst du Android-Spiele, die nur Touch-Steuerung haben, mit dem Controller. Er wandelt Tasten und Sticks in echte Berührungen um, auch mehrere gleichzeitig.
+Play touch-based Android games using a controller. Map buttons and sticks to simultaneous touch inputs.
 
-- Editor direkt über dem laufenden Spiel, bedienbar mit Touch oder Controller
-- Elemente für Tasten, Analogsticks, Steuerkreuz, Trigger, Wischbewegungen und Kamera
-- Größe, Position, Empfindlichkeit und Deadzone einstellbar
-- Eigene Profile pro Spiel, die beim Start automatisch geladen werden
-- Profile importieren und exportieren
-- Controller-Test und Kalibrierung der Sticks
+- Transparent in-game editor, controlled by touch or controller
+- Buttons, analog sticks, D-pad, triggers, swipe gestures and camera controls
+- Adjustable position, size, sensitivity and dead zones
+- Automatically loaded per-game profiles
+- Profile import and export
+- Controller testing and stick calibration
 
-| Tasten | Funktion |
+| Shortcut | Action |
 | --- | --- |
-| 3× R3 | Editor öffnen oder schließen |
-| 3× L3 | Mapping ein- oder ausschalten |
-| L3 + R3 zwei Sekunden halten | Profil wechseln |
+| 3× R3 | Open or close editor |
+| 3× L3 | Toggle mapping |
+| Hold L3 + R3 for two seconds | Switch profile |
 
-Manche Spiele erlauben laut ihren Regeln nur Touch-Steuerung. Prüfe das vorher, sonst riskierst du eine Kontosperre.
+Some games permit touch input only under their rules. Check before using the mapper to avoid account restrictions.
 
-[GameMapper-Anleitung](Documentation/DMC_GAMEMAPPER.md)
+[GameMapper guide](Documentation/DMC_GAMEMAPPER.md)
 
 ## RetroDMC
 
-![RetroDMC Vorschau](Documentation/retrodmc_vorschau.jpg)
+![RetroDMC preview](Documentation/retrodmc_vorschau.jpg)
 
-RetroDMC ist die Gaming-Zentrale im Stil von RetroPie. Android-Spiele und Retro-Konsolen liegen in einer gemeinsamen Oberfläche.
+A RetroPie-inspired gaming hub combining Android games and classic consoles in a controller-friendly interface.
 
-| Unterstützte Konsolen | Experimentell, meist mit niedriger Bildrate |
+| Console support | Experimental, usually lower frame rates |
 | --- | --- |
-| NES, SNES, Nintendo 64, Game Boy, Game Boy Color, Game Boy Advance, Nintendo DS, PlayStation, PSP, Master System, Mega Drive, Dreamcast und Arcade | GameCube, Wii, Wii U, Nintendo 3DS und PlayStation 2 |
+| NES, SNES, Nintendo 64, Game Boy, Game Boy Color, Game Boy Advance, Nintendo DS, PlayStation, PSP, Master System, Mega Drive, Dreamcast and Arcade | GameCube, Wii, Wii U, Nintendo 3DS and PlayStation 2 |
 
-- Cover und Beschreibungen werden automatisch geladen
-- Acht Speicherplätze pro Spiel mit Vorschaubild, dazu automatisches Speichern beim Beenden. Wii U speichert nur im Spiel selbst.
-- Spielmenü während des Spielens mit L + R + Minus
-- Homebrew Store mit 69 freien Spielen
-- Spiele vom PC kopieren, per Windows-Explorer oder Browser
-- Fünf Themes, eigene Themes möglich
-- Favoriten, Suche und Spielstatistik
-- Direkter Zugriff auf den GameMapper für Android-Spiele
+- Automatic cover art and descriptions
+- Eight save-state slots per game with previews, plus automatic saving on exit (Wii U uses in-game saves only)
+- In-game menu with L + R + Minus
+- Homebrew Store with 69 free games
+- Game transfers from a PC via Windows Explorer or browser
+- Five themes and support for custom themes
+- Favorites, search and play statistics
+- Direct access to GameMapper for Android games
 
-Spiele und BIOS-Dateien sind nicht enthalten. RetroDMC liegt als Quellcode bei und muss selbst gebaut werden.
+Games and BIOS files are not included. RetroDMC is supplied as source code and must be built separately.
 
-[RetroDMC-Anleitung](Documentation/RETRODMC.md)
+[RetroDMC guide](Documentation/RETRODMC.md)
 
 ## DMC Remote
 
 <img src="Assets/AppIcons/dmcremote.png" alt="DMC Remote" width="72" align="right">
 
-DMC Remote macht dein Smartphone zur Fernbedienung, ohne Cloud und ohne Konto. QR-Code am Fernseher scannen, fertig.
+Turn your smartphone into a remote control without a cloud service or account. Scan the QR code on the TV to pair.
 
-- Läuft auf dem iPhone im Browser, für Android gibt es zusätzlich eine App
-- Steuerkreuz, Touchpad und Tastatur
-- Installierte Apps direkt starten
-- Standby, Aufwecken und Herunterfahren
-- Funktioniert nur im eigenen Heimnetz und nur mit gekoppelten Geräten
+- iPhone browser support and dedicated Android app
+- D-pad, touchpad and keyboard
+- Launch installed apps directly
+- Standby, wake and shutdown
+- Local network access for paired devices only
 
-[DMC Remote-Anleitung](Documentation/DMC_REMOTE.md)
+[DMC Remote guide](Documentation/DMC_REMOTE.md)
 
-## Controller
+## Controller compatibility
 
-Getestet mit Joy-Cons an der Switch. Andere Controller, etwa der Pro Controller oder Bluetooth- und USB-Controller, sind vorgesehen, aber noch nicht getestet.
+Tested with Joy-Cons on the Switch. Pro Controllers and other Bluetooth or USB controllers are intended to work but have not yet been tested.
 
-## Stand
+## Development status
 
-Das System läuft auf einer Switch V1 (HAC-001). Dort wurde die Version 1.0 mit der Recovery installiert und später auf 1.4 aktualisiert. Das Paket aus den Releases ist eine Neuzusammenstellung derselben Apps. Es wurde am PC geprüft, aber noch nicht als Neuinstallation auf einer Switch. Bitte melde Fehler als Issue.
+Version 1.0 was installed through recovery on a Switch V1 (HAC-001), then updated to 1.4. The release package is a fresh assembly of those apps. It has been checked on a PC, but a fresh installation on the Switch has not yet been tested. Please report issues through GitHub.
 
-Die Emulatoren wurden bisher überwiegend im Android-Emulator am PC geprüft. Master System, Game Boy Color, Dreamcast und Arcade sind noch ungetestet.
+Emulators have been tested primarily in the Android emulator on PC. Master System, Game Boy Color, Dreamcast and Arcade have not yet been tested. No emulator has been verified on physical Switch hardware.
 
-Bekannte Grenzen:
+Known limitations:
 
-- Kopierschutz nur auf Stufe Widevine L3, Streaming-Dienste begrenzen damit meist die Auflösung. Mehr unter [STREAMING_COMPATIBILITY.md](Documentation/STREAMING_COMPATIBILITY.md).
-- Nach dem Ausschalten braucht die Switch V1 wieder den RCM Loader.
-- LineageOS-Systemupdates entfernen das Add-on. Danach `DMC-TV-OS-Addon.zip` in der Recovery neu installieren.
-- Der GameMapper-Touch-Dienst läuft in der SELinux-Domäne `su`, weil LineageOS keine eigene dafür hat.
+- Widevine L3 DRM may limit streaming resolution. See [streaming compatibility](Documentation/STREAMING_COMPATIBILITY.md).
+- A full shutdown requires the RCM loader again; standby is suitable for daily use.
+- LineageOS system updates remove the add-on. Reinstall `DMC-TV-OS-Addon.zip` through recovery afterward.
+- The GameMapper touch service runs in the SELinux `su` domain because LineageOS does not provide a dedicated domain.
+- The current app interface and the original installation archive use German labels.
 
-## Dokumentation
+## Documentation
 
-| Bereich | Anleitung |
+| Area | Guide |
 | --- | --- |
-| Installation | [SD-Karte einrichten](SD-Karte/ANLEITUNG.md) |
-| Profile | [Benutzerprofile](Documentation/PROFILE.md) |
-| Fernbedienung | [DMC Remote](Documentation/DMC_REMOTE.md) |
+| Installation | [SD card setup](SD-Karte/ANLEITUNG.md) |
+| Profiles | [User profiles](Documentation/PROFILE.md) |
+| Remote control | [DMC Remote](Documentation/DMC_REMOTE.md) |
 | Gaming | [GameMapper](Documentation/DMC_GAMEMAPPER.md) · [RetroDMC](Documentation/RETRODMC.md) |
-| Updates | [WLAN-Update](Documentation/WLAN_UPDATE.md) |
-| Streaming | [Kompatibilität](Documentation/STREAMING_COMPATIBILITY.md) |
-| Entwicklung | [Build Guide](Documentation/BUILD_GUIDE.md) |
-| Hilfe | [Troubleshooting](Documentation/TROUBLESHOOTING.md) |
+| Updates | [Wi-Fi updates](Documentation/WLAN_UPDATE.md) |
+| Streaming | [Compatibility](Documentation/STREAMING_COMPATIBILITY.md) |
+| Development | [Build guide](Documentation/BUILD_GUIDE.md) |
+| Support | [Troubleshooting](Documentation/TROUBLESHOOTING.md) |
 
-## Selbst bauen
+## Building from source
 
-Siehe [BUILD_GUIDE.md](Documentation/BUILD_GUIDE.md).
+See the [build guide](Documentation/BUILD_GUIDE.md).
 
-## Rechtliches
+## Disclaimer
 
-Kein Produkt von Nintendo, Google, LineageOS, Switchroot oder den genannten Streaming-Diensten und nicht mit ihnen verbunden. Alle Marken gehören ihren Inhabern. DMC TV OS enthält keine Spiele, keine Schlüssel und umgeht keinen Kopierschutz der Streaming-Dienste. Fremde Bestandteile: [THIRD_PARTY.md](THIRD_PARTY.md). Nutzung auf eigenes Risiko.
+DMC TV OS is an independent hobby project and is not affiliated with Nintendo, Google, LineageOS, Switchroot or any streaming provider. All trademarks belong to their respective owners. DMC TV OS contains no commercial games or keys and does not circumvent streaming DRM. See [third-party components](THIRD_PARTY.md). Use at your own risk.

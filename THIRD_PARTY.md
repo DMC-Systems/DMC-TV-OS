@@ -1,30 +1,30 @@
-# Fremde Bestandteile
+# Third-party components
 
-## Nicht enthalten, wird beim Vorbereiten der Karte von der offiziellen Quelle geladen
+## Not included; downloaded from official sources during SD card preparation
 
-| Bestandteil | Lizenz | Quelle |
+| Component | License | Source |
 | --- | --- | --- |
-| Hekate 6.5.6 und Nyx 1.9.5 | GPL-2.0 | https://github.com/CTCaer/hekate |
-| LineageOS 22.2 für nx_tab, samt Bootdateien | überwiegend Apache-2.0 und GPL-2.0, dazu proprietäre Treiber | https://download.lineageos.org/devices/nx_tab/builds |
-| MindTheGapps 15 arm64 | enthält proprietäre Google-Apps | https://github.com/MindTheGapps/15.0.0-arm64 |
-| Android Platform-Tools (adb) | Bedingungen von Google | https://developer.android.com/tools/releases/platform-tools |
+| Hekate 6.5.6 and Nyx 1.9.5 | GPL-2.0 | https://github.com/CTCaer/hekate |
+| LineageOS 22.2 for nx_tab, including boot files | Mostly Apache-2.0 and GPL-2.0, plus proprietary drivers | https://download.lineageos.org/devices/nx_tab/builds |
+| MindTheGapps 15 arm64 | Includes proprietary Google apps | https://github.com/MindTheGapps/15.0.0-arm64 |
+| Android Platform-Tools (adb) | Google terms | https://developer.android.com/tools/releases/platform-tools |
 
-## Im Release-Paket enthalten
+## Included in the release package
 
-| Bestandteil | Lizenz | Quelle |
+| Component | License | Source |
 | --- | --- | --- |
-| toybox (Programm im Add-on, nur während der Installation benutzt) | 0BSD | https://landley.net/toybox/, Binärdatei aus MindTheGapps |
+| toybox (used by the add-on during installation only) | 0BSD | https://landley.net/toybox/, binary from MindTheGapps |
 
-Der Ablauf des Installers `update-binary` orientiert sich am Installer von MindTheGapps.
+The `update-binary` installer follows the approach used by MindTheGapps.
 
-## Im Quellcode enthalten
+## Included in source code
 
-| Bestandteil | Lizenz | Ort |
+| Component | License | Location |
 | --- | --- | --- |
-| libretro.h, libretro_vulkan.h | MIT, Text in den Dateien | `Source/RetroDMC/src/main/jni` |
-| Schriften Audiowide, Bungee, Press Start 2P | OFL 1.1, Text liegt bei | `Source/RetroDMC/src/main/assets/fonts` |
-| Spieleliste des Homebrew Hub (nur Verweise) | je Spiel angegeben | `Source/RetroDMC/src/main/assets/store.json` |
+| libretro.h, libretro_vulkan.h | MIT, license text in the files | `Source/RetroDMC/src/main/jni` |
+| Audiowide, Bungee, Press Start 2P fonts | OFL 1.1, license text included | `Source/RetroDMC/src/main/assets/fonts` |
+| Homebrew Hub game list (links only) | Listed per game | `Source/RetroDMC/src/main/assets/store.json` |
 
 ## RetroDMC
 
-Wer RetroDMC selbst baut, lädt Emulator-Kerne von https://buildbot.libretro.com. Sie stehen unter eigenen Lizenzen (GPL-2.0, GPL-3.0, MPL-2.0, MIT). **Snes9x, Genesis Plus GX und FBNeo dürfen nicht kommerziell verbreitet werden.** Die Spieledatenbank libretro-database steht unter CC BY-SA 4.0. Eine fertige RetroDMC-APK darfst du nur weitergeben, wenn du diese Lizenzen einhältst, bei GPL also auch den passenden Quellcode der Kerne anbietest.
+Building RetroDMC downloads emulator cores from https://buildbot.libretro.com. They use their own licenses (GPL-2.0, GPL-3.0, MPL-2.0, MIT). **Snes9x, Genesis Plus GX and FBNeo may not be distributed commercially.** The libretro-database is licensed under CC BY-SA 4.0. Distributing a built RetroDMC APK requires compliance with the applicable licenses, including offering corresponding source code for GPL cores.

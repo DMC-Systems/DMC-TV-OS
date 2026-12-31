@@ -1,49 +1,49 @@
-# Updates über WLAN
+# Wi-Fi updates
 
-Der PC spielt neue Versionen über das Heimnetz auf die Switch, ohne Kabel, Debugging-Schalter und Abfragen. Apps, Anmeldungen und Einstellungen bleiben erhalten.
+Install new versions from a PC over your home network after a one-time USB setup. Apps, accounts and settings remain intact.
 
-## Einmalig einrichten (letztes Mal Kabel)
+## One-time setup
 
-1. Android-Einstellungen → **System → Entwickleroptionen**: **USB-Debugging** und **Rooted debugging** einschalten.
-2. Switch per USB-Datenkabel verbinden, am PC `SETUP_WLAN_UPDATE.bat` starten.
-3. Fragt die Switch, Haken bei „Von diesem Computer immer zulassen“ setzen und zulassen. Das kann zweimal kommen.
-4. Die Switch startet neu. Erscheint Hekate, **DMC TV OS** wählen.
-5. Kabel abziehen, beide Schalter wieder ausschalten.
+1. In Android Settings → System → Developer options, enable USB debugging and Rooted debugging temporarily.
+2. Connect the Switch via a USB data cable and run SETUP_WLAN_UPDATE.bat on the PC.
+3. Approve the trusted PC when prompted; the prompt may appear twice.
+4. The Switch restarts. If Hekate appears, select DMC TV OS.
+5. Disconnect the cable and disable both debugging options.
 
-Klappt das Kabel nicht: **Debugging über WLAN** einschalten, „Gerät mit einem Kopplungscode koppeln“, dann `adb pair ADRESSE:PORT CODE`, `adb connect` und `wlan_update.py setup --serial ADRESSE:PORT`. Nach dem Umschalten auf Root ändert sich der Port, dann neu verbinden und die Einrichtung wiederholen.
+If the cable does not work, Android wireless debugging can be used to connect to a trusted PC and run the setup command. The port changes when root mode is enabled; reconnect and repeat setup using the new port.
 
-## Update
+## Updating
 
-`UPDATE_WLAN.bat` starten. Die Switch muss an und im selben Netz sein. Im Standby ist sie nur am Strom erreichbar.
+Run UPDATE_WLAN.bat. The Switch must be on and connected to the same network. In standby it is reachable only when connected to power.
 
-Das Tool vergleicht Prüfsummen und überträgt nur, was sich geändert hat. Neu gestartet wird nur, wenn sich Systemdateien ändern. Danach prüft es alles noch einmal.
+The tool compares checksums and transfers changed files only. Rebooting is necessary only when system files change; it then checks everything again.
 
-| Befehl | Zweck |
+| Command | Purpose |
 | --- | --- |
-| `python Scripts\wlan_update.py status` | Versionen, Akku, ausstehende Änderungen |
-| `python Scripts\wlan_update.py update` | Update aufspielen |
-| `python Scripts\wlan_update.py update --host 192.168.178.50` | Adresse vorgeben |
-| `python Scripts\wlan_update.py log` | Ergebnis des letzten Updates |
-| `python Scripts\wlan_update.py run "Befehl"` | Befehl mit Root-Rechten ausführen, zur Fehlersuche |
+| python Scripts\wlan_update.py status | Versions, battery and pending changes |
+| python Scripts\wlan_update.py update | Install update |
+| python Scripts\wlan_update.py update --host 192.168.178.50 | Specify an address |
+| python Scripts\wlan_update.py log | Last update result |
+| python Scripts\wlan_update.py run "COMMAND" | Root diagnostic command |
 
-Ohne `--host` nimmt das Tool die letzte Adresse, dann `dmctv.local`, dann sucht es im eigenen Netz.
+Without --host, the tool uses the last address, then dmctv.local, then scans the local network.
 
-## Sicherheit
+## Security
 
-- Der Dienst `dmc_updated` hat Root-Rechte und lauscht auf Port 8099, nur für private IPv4-Adressen.
-- Jeder Auftrag ist mit `System/Configuration/dmc-update.key` signiert und an eine einmalige Zufallszahl gebunden. Ohne diesen Schlüssel nimmt die Switch nichts an.
-- **Wer die Schlüsseldatei hat und im selben Netz ist, hat volle Kontrolle über die Switch.** Gib sie nicht weiter. Geht sie verloren, richtest du per Kabel neu ein.
-- Die Übertragung ist gegen Veränderung geschützt, aber nicht verschlüsselt.
-- Ab Launcher 1.3 lässt sich der Dienst ausschalten: **Einstellungen → Updates → Updates über WLAN**.
-- Er hängt nicht vom Launcher ab. Auch ein fehlerhafter Launcher lässt sich deshalb über WLAN ersetzen.
+- dmc_updated runs with root privileges, listening on port 8099 for private IPv4 addresses only.
+- Requests are signed with System/Configuration/dmc-update.key and bound to a one-time random value. Without the key, the Switch rejects requests.
+- **Anyone with the key file and network access has full control of the Switch.** Never share it. If lost, repeat setup over USB.
+- Transfers are protected against tampering but are not encrypted.
+- Since Launcher 1.3, the service can be disabled under Settings → Updates → Wi-Fi updates (Updates über WLAN).
+- It is independent of the launcher, so a broken launcher can also be replaced over Wi-Fi.
 
-## Probleme
+## Troubleshooting
 
-| Meldung | Lösung |
+| Message | Solution |
 | --- | --- |
-| Switch nicht gefunden | Switch aufwecken, WLAN prüfen, Adresse aus **Einstellungen → Smartphone-Fernbedienung** mit `--host` angeben |
-| Schlüssel wird abgelehnt | Einrichtung per Kabel wiederholen |
-| Verbindung brach ab | `wlan_update.py log` und `status`. Halb übertragene Updates werden nie ausgeführt |
-| Nach einem LineageOS-Systemupdate nicht mehr erreichbar | Dabei wird die Partition `product` ersetzt. Add-on über die Recovery installieren oder die Einrichtung wiederholen |
+| Switch not found | Wake it, check Wi-Fi, use the IP address shown in smartphone remote settings with --host |
+| Key rejected | Repeat USB setup |
+| Connection interrupted | Check wlan_update.py log and status; partial updates are never executed |
+| Unreachable after a LineageOS update | The product partition was replaced; install the add-on via recovery or repeat setup |
 
-Test im Emulator: `python Tests\wlan_update_e2e.py emulator-5600 reboot`
+Emulator test: python Tests\wlan_update_e2e.py emulator-5600 reboot

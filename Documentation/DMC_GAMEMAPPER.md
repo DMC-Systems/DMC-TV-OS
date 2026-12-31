@@ -1,81 +1,79 @@
 # DMC GameMapper
 
-Steuert Touch-Spiele mit dem Controller. Der GameMapper gehört zum System und ist in jeder App erreichbar, eine eigene App gibt es nicht.
+Control touch-based games with a controller. GameMapper is a system feature available from any app, not a standalone app.
 
-## Schnellstart
+## Quick start
 
-1. Spiel öffnen, **R3 dreimal** drücken. Der Editor liegt durchsichtig über dem laufenden Spiel.
-2. **Y** fügt ein Element hinzu. Bei Tasten drückst du danach einfach die gewünschte Taste.
-3. Element auf den Knopf des Spiels schieben, mit **+** speichern, mit **B** schließen.
-4. **L3 dreimal** schaltet das Mapping ein und aus.
+1. Open a game and press **R3 three times** to open the transparent editor.
+2. Press Y to add an element. For button elements, press the desired button.
+3. Move the element over the game's touch control, save with + and close with B.
+4. Press L3 three times to toggle mapping.
 
-| Kombination | Funktion |
+| Shortcut | Action |
 | --- | --- |
-| R3 dreimal kurz | Editor öffnen und schließen |
-| L3 dreimal kurz | Mapping ein und aus |
-| L3 und R3 zwei Sekunden halten | Profilauswahl |
+| Press R3 three times | Open or close editor |
+| Press L3 three times | Toggle mapping |
+| Hold L3 and R3 for two seconds | Profile selection |
 
-R3 und L3 heißt: Stick hineindrücken. Tasten, Haltedauer und Tempo änderst du unter **Einstellungen → Gaming → Tastenkombinationen**.
+L3 and R3 mean pressing the sticks inward. Change buttons, hold time and speed under Settings → Gaming → Shortcuts (Einstellungen → Gaming → Tastenkombinationen).
 
 ## Editor
 
-| | Controller (Nintendo) | Touch |
+| Action | Nintendo controller | Touch |
 | --- | --- | --- |
-| Element wählen | L und R | antippen |
-| Verschieben | linker Stick, fein mit dem Steuerkreuz | ziehen |
-| Größe oder Radius | rechter Stick | roter Punkt oder zwei Finger |
-| Eigenschaften | A, dann ▲ ▼ und ◀ ▶ | Liste am Rand |
-| Neues Element | Y | + Element |
-| Werkzeugleiste | X | antippen |
-| Speichern, Rückgängig, Schließen | +, −, B | Werkzeugleiste |
+| Select | L/R | Tap |
+| Move | Left stick, D-pad for fine adjustment | Drag |
+| Size or radius | Right stick | Red dot or two fingers |
+| Properties | A, then directional buttons | Side list |
+| Add element | Y | + Element |
+| Toolbar | X | Tap |
+| Save, undo, close | +, −, B | Toolbar |
 
-Mit DMC Remote bedienst du den Editor über Steuerkreuz, OK, Zurück, Menü (Werkzeugleiste) und Touchpad. Profilnamen lassen sich mit der Smartphone-Tastatur tippen.
+DMC Remote supports the editor through D-pad, OK, Back, Menu (toolbar) and touchpad. Enter profile names using the smartphone keyboard.
 
-## Elemente
+## Elements
 
-- **Button:** tippt oder hält, solange du die Taste drückst. Die Größe dient nur der Übersicht, berührt wird die Mitte.
-- **Trigger:** wie Button, mit einstellbarer Schwelle.
-- **Analogstick:** setzt in der Mitte an und zieht bis zum Radius. „Richtung beim Loslassen halten“ verhindert, dass ein Zielstick beim Zurückfedern die Richtung verliert. Ziehst du langsam zur Mitte, brichst du wie gewohnt ab.
-- **Steuerkreuz:** ein gemeinsamer Joystick oder vier Tasten. „In vier Buttons aufteilen“ macht jede Richtung frei verschiebbar.
-- **Wischgeste:** Start- und Endpunkt, Dauer, Distanz. Ein Druck ergibt genau eine Bewegung.
-- **Kamera:** zieht den Finger, solange der Stick ausgelenkt ist, und fasst am Rand nach.
+- **Button:** taps or holds while pressed. The displayed size is for orientation; touch occurs at the center.
+- **Trigger:** works like a button with adjustable threshold.
+- **Analog stick:** starts at the center and drags to the radius. Hold direction on release prevents an aiming stick from losing direction when it springs back; slowly returning to center cancels normally.
+- **D-pad:** one shared joystick or four buttons. Splitting into four buttons allows independent placement.
+- **Swipe:** adjustable start, end, duration and distance. Each press performs one movement.
+- **Camera:** drags while the stick is displaced and repositions at the edge.
 
-„Nur für diesen Controller“ speichert Belegung, Deadzone und Empfindlichkeit getrennt für das angeschlossene Modell.
+The “Nur für diesen Controller” option stores mappings, dead zones and sensitivity separately for the connected controller model.
 
-## Profile
+## Profiles
 
-Verwaltung unter **Einstellungen → Gaming → Profile verwalten**: neu, laden, umbenennen, App zuweisen, duplizieren, Standard, exportieren, löschen. Exporte liegen in `Downloads/DMC GameMapper`. Importierte Profile überschreiben nichts.
+Manage profiles under Settings → Gaming → Manage profiles (Profile verwalten): create, load, rename, assign app, duplicate, set default, export or delete. Exports are stored in `Downloads/DMC GameMapper`. Imports do not overwrite existing profiles.
 
-Startet eine App mit eigenem Profil, wird es geladen. **Mapping beim Start der App einschalten** aktiviert es zusätzlich sofort. Beim Verlassen der App endet das Mapping, bei der Rückkehr läuft es weiter.
+An app's assigned profile is loaded on launch. Enable mapping on app launch (Mapping beim Start der App einschalten) to activate it immediately. Mapping stops when leaving the app and resumes on return.
 
-Positionen sind Anteile des Bildes. Bei anderem Seitenverhältnis bleiben Elemente am Rand verankert. Alternativen im Editor unter **Profil → Bei anderem Seitenverhältnis**.
+Positions are relative to the image. Elements stay anchored to the edge when aspect ratio changes. Alternatives are available under Profile → For different aspect ratios (Bei anderem Seitenverhältnis).
 
 ## Brawl Stars
 
-Die mitgelieferte Vorlage ist **ungetestet**, ihre Positionen sind geschätzt. Linker Stick bewegt, rechter Stick zielt und schießt beim Loslassen, R Gadget, ZR Super, L Hypercharge. Schiebe die Elemente im Editor auf die echten Knöpfe.
+The included template is **untested**, and positions are estimates. Adjust elements in the editor to match the actual buttons. Check the game's rules before using controller mapping. [This third-party report](https://www.everyeye.it/notizie/giocare-brawl-stars-controller-ps5-ps4-713665.html) describes possible account restrictions; no official statement was identified. GameMapper does not conceal itself or modify the game.
 
-**Risiko:** Laut [Everyeye](https://www.everyeye.it/notizie/giocare-brawl-stars-controller-ps5-ps4-713665.html) lässt Supercell nur Touch-Steuerung zu und kann Konten sperren. Eine offizielle Aussage dazu wurde nicht gefunden. Der GameMapper verbirgt sich nicht und ändert nichts am Spiel.
+## Limitations
 
-## Grenzen
+- Touching the screen while mapping holds fingers may cause Android to cancel one input. Release and press the button again.
+- While mapping is active, controller buttons do not reach the game; HOME and volume still work. Disable mapping temporarily to type with the controller keyboard.
+- Triple-clicking the sticks while mapping is disabled also sends those presses to the app. Avoid assigning crucial actions to L3/R3.
+- Joy-Con mouse mode uses the right stick as a cursor and ZR as a click. GameMapper disables this mode during mapping and editing and restores it afterward.
+- Maximum ten simultaneous fingers and 48 elements per profile.
+- DMC TV OS infers connection type, as Android does not report it. Joy-Con service reports Joy-Cons and Pro Controller alike.
+- Unknown controllers may report swapped axes; use Controller Test.
+- In-game button visualization costs graphics performance and is disabled by default.
+- LineageOS updates remove the touch service; reinstall the add-on in recovery.
 
-- Berührst du den Bildschirm, während das Mapping Finger hält, bricht Android eine der beiden Eingaben ab. Taste loslassen und neu drücken.
-- Während das Mapping aktiv ist, erreichen Controller-Tasten das Spiel nicht. HOME und Lautstärke gehen immer. Zum Tippen mit der Controller-Tastatur das Mapping kurz ausschalten.
-- Beim Dreifachdruck kommen die drei Stick-Drücke bei ausgeschaltetem Mapping auch in der App an. Lege auf L3 und R3 im Profil besser nichts Wichtiges.
-- **Mausmodus der Joy-Cons:** LineageOS bewegt mit dem rechten Stick eine Maus, ZR klickt. In diesem Modus erhält kein Spiel den rechten Stick. Der GameMapper schaltet ihn bei aktivem Mapping und im Editor aus und danach wieder ein.
-- Höchstens zehn Finger gleichzeitig, 48 Elemente je Profil.
-- Den Anschluss leitet DMC TV OS ab, weil Android ihn nicht nennt. Joy-Cons und Pro Controller meldet der Joy-Con-Dienst immer gleich.
-- Unbekannte Controller können Achsen vertauscht melden. Prüfe sie im Controller-Test.
-- „Tasten im Spiel einblenden“ kostet etwas Grafikleistung und ist deshalb aus.
-- Nach einem LineageOS-Update fehlt der Touch-Dienst, dann das Add-on in der Recovery neu installieren.
+## Technical details
 
-## Technik
+Controller → Android (device key layout) → DMC system service → `dmc_touchd` → Linux uinput → Android → game.
 
-Controller → Android (Tastenlayout des Geräts) → DMC-Systemdienst → `dmc_touchd` → Linux uinput → Android → Spiel.
+DMC TV OS is Android itself; no runtime between Linux and the game, Wayland or X11 is involved. Overlays are system service windows and do not steal game focus.
 
-DMC TV OS ist selbst Android. Es gibt also keine Laufzeitumgebung zwischen Linux und Spiel, und Wayland oder X11 spielen keine Rolle. Die Overlays sind Fenster des Systemdienstes und nehmen dem Spiel nie den Fokus.
-
-- **Warum ein eigener Touch-Dienst?** Android bricht Touch-Gesten einer Bedienungshilfe bei jeder erfassten Stick-Bewegung ab. Das zeigt der Systemcode von Android 15. Deshalb erzeugt ein 10 KB großes Programm einen echten virtuellen Touchscreen mit zehn Fingern.
-- **Rechte:** Es läuft als Benutzer `nobody` mit Zugriff auf `/dev/uinput`, aber in der SELinux-Domäne `su`, weil LineageOS keine eigene Domäne dafür mitbringt. Es wertet keine Eingaben aus, nimmt nur Verbindungen des DMC-Launchers an und schaltet den Mausmodus der Joy-Cons über `persist.vendor.joycond.rsmouse`.
-- **Sicherheit gegen hängende Finger:** Endet die Verbindung, lässt der Dienst alles los. Dasselbe passiert bei App-Wechsel, Controller-Trennung, Standby und Auflösungswechsel.
-- **Ausrichtung:** Einmal je Auflösung misst DMC TV OS mit drei unsichtbaren Berührungen in einem eigenen Fenster, wo der Touchscreen liegt.
-- Quelltext: `Source/Launcher/.../mapper`, `Source/TouchService`, Testspiel `Source/TouchTest`.
+- Android 15 cancels accessibility touch gestures when a tracked stick moves. A small 10 KB service provides a ten-finger virtual touchscreen.
+- The service runs as `nobody` with access to `/dev/uinput`, in the SELinux `su` domain because LineageOS has no dedicated domain. It only accepts connections from the DMC launcher, does not read input, and toggles Joy-Con mouse mode through `persist.vendor.joycond.rsmouse`.
+- The service releases all touches when disconnected, switching apps, disconnecting controllers, entering standby or changing resolution.
+- Once per resolution, DMC TV OS measures touchscreen orientation using three invisible touches in its own window.
+- Source: `Source/Launcher/.../mapper`, `Source/TouchService`, and `Source/TouchTest`.

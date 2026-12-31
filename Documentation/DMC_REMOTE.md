@@ -1,48 +1,48 @@
 # DMC Remote
 
-Fernbedienung für DMC TV OS im Browser des Smartphones. Der Webserver läuft in DMC TV OS selbst, ohne PC, Cloud oder Internet.
+Control DMC TV OS using your smartphone browser. The web server runs directly on DMC TV OS, without a PC, cloud service or internet connection.
 
-## Koppeln
+## Pairing
 
-1. Smartphone und Switch ins selbe WLAN bringen.
-2. Am Fernseher **Einstellungen → Smartphone-Fernbedienung** öffnen.
-3. QR-Code mit der Kamera scannen. Der Code enthält die Kopplung, ein Scan genügt. Alternativ `http://<IP>:8080` oder `http://dmctv.local:8080` öffnen und den sechsstelligen Code eintippen.
+1. Connect the smartphone and Switch to the same Wi-Fi network.
+2. On the TV, open Settings → Smartphone remote control (Einstellungen → Smartphone-Fernbedienung).
+3. Scan the QR code using your camera. The code includes pairing information. Alternatively, open `http://<IP>:8080` or `http://dmctv.local:8080` and enter the six-digit code.
 
-**iPhone und iPad:** Adresse in Safari öffnen → Teilen → **Zum Home-Bildschirm**. Die App vom Home-Bildschirm starten und erst dort mit dem Code koppeln, weil iOS die Daten von Safari und Home-Bildschirm-Apps trennt.
+**iPhone and iPad:** open the address in Safari → Share → Add to Home Screen. Launch from the home screen and pair there, as iOS separates Safari and home-screen app data.
 
-**Android:** Chrome → Menü ⋮ → **Zum Startbildschirm hinzufügen**. Ohne HTTPS öffnet Chrome das als normale Seite. Für Vollbild die App installieren: `http://<IP>:8080/DMC-Remote.apk`. Sie findet den Fernseher selbst und nutzt die Lautstärketasten des Smartphones.
+**Android:** Chrome → menu ⋮ → Add to Home Screen. Without HTTPS, Chrome opens it as a regular page. For full-screen operation, install `http://<IP>:8080/DMC-Remote.apk`. The app discovers the TV automatically and uses the phone's volume buttons.
 
-## Bedienung
+## Controls
 
-| Bereich | Funktion |
+| Area | Action |
 | --- | --- |
-| Steuerkreuz | Richtungen und OK, Halten wiederholt |
-| Touchpad | ein Finger bewegt, Tippen klickt, zwei Finger scrollen, zwei Finger tippen = Rechtsklick, rechter Rand scrollt |
-| Apps | startet installierte Apps |
-| Tastatursymbol | Texteingabe; leuchtet rot, wenn am Fernseher ein Textfeld aktiv ist |
-| Ein/Aus | Standby, Aufwecken, Herunterfahren mit Rückfrage |
+| D-pad | Directional navigation and OK; hold to repeat |
+| Touchpad | One finger moves, tap clicks, two fingers scroll, two-finger tap right-clicks; right edge scrolls |
+| Apps | Launch installed apps |
+| Keyboard | Text input; turns red when a TV text field is active |
+| Power | Standby, wake, shutdown with confirmation |
 
-Oben steht, womit du verbunden bist. Orange **TESTUMGEBUNG** bedeutet Emulator auf dem PC, sonst steht dort der Gerätename der Switch.
+The connected device appears at the top. Orange TESTUMGEBUNG (“test environment”) indicates an Android emulator on PC; otherwise the Switch device name appears.
 
-## Technik
+## Technical details
 
-- Eingaben laufen über den Android-Bedienungshilfedienst „DMC Power-Menü und Fernbedienung“: Systemtasten, Gesten und Texteingabe über offizielle Schnittstellen. Android startet ihn beim Hochfahren. Er liest keine Bildschirminhalte.
-- HTTP und WebSocket auf Port 8080 (belegt: bis 8085), nur IPv4. Quelltext: `Source/Launcher/src/main/java/de/dmc/tvos/remote`.
-- Wiedergabetasten gehen an DMC Player und DMC Stream, sonst an die aktive Android-Mediensitzung.
+- Inputs use the Android accessibility service “DMC Power-Menü und Fernbedienung”: system buttons, gestures and text input through official APIs. Android launches it on boot. It does not read screen content.
+- HTTP and WebSocket on port 8080 (up to 8085 if occupied), IPv4 only. Source: `Source/Launcher/src/main/java/de/dmc/tvos/remote`.
+- Playback controls are sent to DMC Player and DMC Stream, or to the active Android media session.
 
-## Sicherheit
+## Security
 
-- Verbindungen nur aus privaten Netzen. Fremde Webseiten und fremde Hostnamen werden abgewiesen. Keine Portfreigabe.
-- Der Code gilt nur, solange er am Fernseher angezeigt wird, und danach noch höchstens fünf Minuten. Nach fünf Fehlversuchen gibt es einen neuen Code und eine Sperre ab 30 Sekunden.
-- Von gekoppelten Geräten wird nur ein Hash gespeichert. Entfernen trennt sofort.
-- Feste Befehlsliste, keine Shell, kein Dateizugriff.
-- Die Verbindung ist HTTP und damit nur durch die WLAN-Verschlüsselung geschützt. Wer schon im WLAN ist, könnte mitlesen. Passwörter gib deshalb besser mit der Controller-Tastatur ein.
+- Connections are restricted to private networks. External websites and hostnames are rejected. Do not forward ports.
+- Pairing codes are valid while shown on the TV and for up to another five minutes. Five incorrect attempts trigger a new code and a lockout starting at 30 seconds.
+- Only a hash of paired devices is stored. Removing a device disconnects it immediately.
+- Fixed command list; no shell or file access.
+- HTTP is not encrypted beyond Wi-Fi protection. Someone already on the Wi-Fi network could intercept traffic. Enter passwords using the controller keyboard instead.
 
-## Grenzen
+## Limitations
 
-- **Rechtsklick** ist langes Drücken an der Zeigerposition. Einen echten rechten Mausklick lässt Android für Apps nicht zu.
-- **Menü** wirkt in DMC TV OS und DMC Stream. Andere Apps erhalten die Taste nicht.
-- Smartphone-Versionen von Streaming-Apps reagieren oft schlecht auf das Steuerkreuz. Dort das Touchpad nehmen.
-- Spulen hängt davon ab, ob die App diese Tasten unterstützt.
-- Vibration gibt es auf Android; auf dem iPhone nur, wenn iOS es zulässt.
-- **Aufwecken** geht nur aus dem Standby und nur am Strom. Nach dem Herunterfahren braucht die Switch V1 den RCM Loader.
+- Right-click is implemented as a long press at the cursor. Android does not allow apps to inject a genuine right mouse click.
+- Menu works in DMC TV OS and DMC Stream, not other apps.
+- Smartphone editions of streaming apps may not respond to D-pad input; use the touchpad.
+- Seeking depends on the active app.
+- Vibration is available on Android; iOS limits availability.
+- Wake works from standby while connected to power only. After shutdown, Switch V1 requires the RCM loader.

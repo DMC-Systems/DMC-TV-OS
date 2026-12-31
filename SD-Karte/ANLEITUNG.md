@@ -1,85 +1,85 @@
-# DMC TV OS auf einer SD-Karte installieren
+# Installing DMC TV OS on an SD card
 
-DMC TV OS wird nicht wie eine PC-ISO auf die Karte geschrieben. Die Karte bekommt zuerst die Startdateien, dann teilt Hekate sie auf der Switch auf, und zum Schluss installierst du das System per USB vom PC.
+Unlike a PC ISO, DMC TV OS is not flashed as a single image. First prepare the boot files, partition the card using Hekate on the Switch, and then install the system over USB from a PC.
 
-**Es wird nur die SD-Karte beschrieben. Alles auf der Karte geht verloren, also vorher sichern.** Wähle in Hekate nie eine eMMC-Option, dann bleibt der interne Speicher der Switch unberührt. Du handelst auf eigenes Risiko.
+**The SD card will be erased. Back it up first.** Do not select any eMMC options in Hekate; this keeps internal storage untouched. Proceed at your own risk.
 
-## Du brauchst
+## Requirements
 
-- Nintendo Switch V1, **ungepatcht** (RCM-fähig). Seriennummer prüfen: [Switch Serial Checker](https://suchmememanyskill.github.io/guides/switchserials/). Andere Modelle sind mit DMC TV OS nicht getestet.
-- RCM Loader oder RCM-Jig mit PC
-- schnelle microSD-Karte, empfohlen 64 GB oder mehr
-- USB-**Datenkabel** USB-A (PC) auf USB-C (Switch). USB-C auf USB-C hat bei uns nicht funktioniert.
-- Windows 10 oder 11 mit 4 GB freiem Speicher
-- angesteckte Joy-Cons, die schon einmal am normalen Switch-System gekoppelt waren, und mindestens 50 % Akku
+- **Unpatched, RCM-capable Nintendo Switch V1.** Check your serial with [Switch Serial Checker](https://suchmememanyskill.github.io/guides/switchserials/). Other models have not been tested.
+- RCM loader, or an RCM jig and PC
+- Fast microSD card, preferably 64 GB or more
+- USB-A to USB-C **data cable** (USB-C to USB-C did not work in our setup)
+- Windows 10 or 11 with 4 GB of free storage
+- Attached Joy-Cons previously paired in the original Switch system, and at least 50% battery
 
-## 1. Dateien am PC vorbereiten
+## 1. Prepare files on your PC
 
-1. `DMC-TV-OS-1.4.zip` aus den Releases vollständig entpacken.
-2. `SD_KARTE_VORBEREITEN.bat` starten. Das Skript lädt rund 1,5 GB von den offiziellen Quellen (Hekate, LineageOS 22.2, Google Apps), prüft die Prüfsummen und legt drei Ordner an: `SD-Karte-Inhalt`, `RCM-Payload` und `Pakete`. Es formatiert nichts. Der LineageOS-Server ist manchmal langsam. Nach einem Abbruch startest du das Skript einfach noch einmal, es macht dort weiter.
-   - Ohne Google Apps und Play Store: in PowerShell `.\SD_KARTE_VORBEREITEN.bat -OhneGoogle`
-3. Die [Android Platform-Tools von Google](https://developer.android.com/tools/releases/platform-tools) laden und so entpacken, dass `platform-tools\adb.exe` neben `INSTALLIEREN.bat` liegt.
+1. Extract DMC-TV-OS-1.4.zip from Releases completely.
+2. Run SD_KARTE_VORBEREITEN.bat. It downloads roughly 1.5 GB from the official sources (Hekate, LineageOS 22.2, Google Apps), checks hashes and creates the SD-Karte-Inhalt, RCM-Payload and Pakete directories. It does not format anything. If the LineageOS download is interrupted, rerun the script to resume.
+   - To skip Google Apps and Play Store, run in PowerShell: `.\SD_KARTE_VORBEREITEN.bat -OhneGoogle`.
+3. Download [Android Platform-Tools](https://developer.android.com/tools/releases/platform-tools) and extract them so platform-tools\adb.exe is next to INSTALLIEREN.bat.
 
-## 2. SD-Karte befüllen
+## 2. Copy files to the SD card
 
-1. Karte als **FAT32** formatieren (exFAT vermeiden). **Prüfe zweimal, dass der Laufwerksbuchstabe zur Karte gehört.** Bis 32 GB geht das im Explorer. Größere Karten: Terminal als Administrator öffnen und mit dem Buchstaben deiner Karte statt `F` eingeben:
+1. Format the card as **FAT32**, not exFAT. **Double-check the drive letter.** Cards up to 32 GB can be formatted in File Explorer. For larger cards, open an administrator terminal and replace F with your card's drive letter:
 
    ```powershell
-   cmd /c "format F: /FS:FAT32 /A:32K /Q"
-   ```
+cmd /c "format F: /FS:FAT32 /A:32K /Q"
+```
 
-   Aktuelle Windows-11-Versionen können das. Meldet Windows, die Karte sei zu groß, nimm ein FAT32-Programm wie [Rufus](https://rufus.ie) (Startart „Nicht startfähig“, Dateisystem FAT32).
-2. Den **Inhalt** von `SD-Karte-Inhalt` direkt auf die Karte kopieren. Auf der obersten Ebene liegen dann `bootloader`, `switchroot`, `DMC` und `payload.bin`.
-3. Karte sicher entfernen.
-4. `RCM-Payload\payload.bin` auf den RCM Loader kopieren, falls er noch kein Hekate ab Version 6.1.0 startet.
+   Recent Windows 11 versions support this. If Windows reports the card is too large, use a FAT32 tool such as [Rufus](https://rufus.ie) (non-bootable, FAT32).
+2. Copy the **contents** of SD-Karte-Inhalt to the card root. It should contain bootloader, switchroot, DMC and payload.bin.
+3. Safely eject the card.
+4. Copy RCM-Payload\payload.bin onto the RCM loader if it does not already start Hekate 6.1.0 or later.
 
-## 3. Karte in Hekate aufteilen
+## 3. Partition the card in Hekate
 
-1. Switch ganz ausschalten, Karte einsetzen, in den RCM-Modus gehen, Payload starten.
-2. **Tools → Partition SD Card**. Hekate sichert die kopierten Dateien selbst und spielt sie zurück.
-3. **Android** auf den gewünschten Platz stellen (bei 64 GB etwa 48 GB, mindestens 16 GB), emuMMC und Linux auf 0. Der Rest bleibt FAT32.
-4. **Next Step → Start**, Wartezeit abwarten, mit der Power-Taste bestätigen. Bei der Abfrage **Dynamic: Android 13+** wählen.
-5. **Flash Android** wählen. Den Neustart in die Recovery mit **No** ablehnen.
-6. Im Hauptmenü **Nyx Settings → Dump Joy-Con BT**. Es sollten 2 von 2 Joy-Cons gefunden werden.
+1. Power off the Switch, insert the card, enter RCM and launch the payload.
+2. Select **Tools → Partition SD Card**. Hekate backs up and restores the copied files.
+3. Allocate Android space (about 48 GB on a 64 GB card, at least 16 GB); set emuMMC and Linux to zero. The remainder stays FAT32.
+4. Select **Next Step → Start**, wait and confirm with Power. Choose **Dynamic: Android 13+** when asked.
+5. Select **Flash Android**. Decline rebooting into recovery by choosing **No**.
+6. In the main menu choose **Nyx Settings → Dump Joy-Con BT**. Both Joy-Cons should be found.
 
-## 4. System installieren
+## 4. Install the system
 
-1. **More Configs** öffnen, **Lauter gedrückt halten** und **DMC TV OS** antippen. Erst beim Logo loslassen. Die LineageOS-Recovery startet. Reagiert der Touchscreen dort nicht: Lautstärketasten wählen, Power bestätigt.
-2. **Factory reset → Format data / factory reset** und bestätigen.
-3. Switch per USB verbinden und am PC `INSTALLIEREN.bat` starten.
-4. Vor jedem Paket auf der Switch **Apply update → Apply from ADB** wählen. Reihenfolge: LineageOS, Google Apps, DMC TV OS. Bei Paket 2 und 3 erscheint „Signature verification failed“, das ist bei Zusatzpaketen normal: **Yes**.
-5. Erst wenn **alle** Pakete installiert sind: **Reboot system now**.
+1. Open **More Configs**, hold Volume Up and tap **DMC TV OS**. Release when the logo appears. LineageOS recovery starts. If touch does not respond, navigate with volume buttons and confirm with Power.
+2. Select **Factory reset → Format data / factory reset** and confirm.
+3. Connect the Switch over USB and run INSTALLIEREN.bat on the PC.
+4. Before each package, select **Apply update → Apply from ADB** on the Switch. Order: LineageOS, Google Apps, DMC TV OS. Recovery may report “Signature verification failed” for add-ons. Review the package provenance and verification status before continuing with trusted packages.
+5. After **all** packages are installed, select **Reboot system now**.
 
-## 5. Erster Start
+## 5. First launch
 
-1. Der erste Start kann bis zu 15 Minuten dauern. Danach Android einrichten (Sprache, WLAN, Konto).
-2. DMC TV OS erscheint. Nacheinander A, B, X und Y drücken, damit die Nintendo-Tasten richtig zugeordnet werden.
-3. **Einstellungen → Controller → Controller-Tastatur** einrichten.
-4. **Einstellungen → Smartphone-Fernbedienung** einschalten, wenn du sie nutzen willst.
-5. Streaming-Apps unter **Apps** aus dem Play Store installieren.
+1. The first boot may take up to 15 minutes. Complete Android setup (language, Wi-Fi, account).
+2. DMC TV OS appears. Press A, B, X and Y in sequence to learn the Nintendo button layout.
+3. Set up the controller keyboard under Settings (Einstellungen) → Controller → Controller-Tastatur.
+4. Enable smartphone remote control (Smartphone-Fernbedienung) under Settings if desired.
+5. Install available streaming apps from the Play Store under Apps.
 
-Nach jedem vollständigen Ausschalten braucht die Switch V1 wieder den RCM Loader. Nutze im Alltag Standby. Soll Hekate DMC TV OS nach 3 Sekunden selbst starten, ersetze auf der Karte `bootloader\hekate_ipl.ini` durch `DMC\hekate_ipl_autostart.ini` (umbenennen).
+After a complete shutdown, Switch V1 requires the RCM loader again. Use standby for daily operation. To launch DMC TV OS automatically after three seconds in Hekate, replace bootloader\hekate_ipl.ini on the card with DMC\hekate_ipl_autostart.ini (rename it).
 
-## Probleme
+## Troubleshooting
 
-| Problem | Lösung |
+| Problem | Solution |
 | --- | --- |
-| Schwarzer Bildschirm nach dem RCM Loader | Karte ganz einstecken, Payload erneut senden |
-| „DMC TV OS“ fehlt in Hekate | Unter **More Configs** nachsehen. Auf der Karte muss `bootloader/ini/android.ini` liegen |
-| PC findet die Switch nicht | Anderes Datenkabel (USB-A auf USB-C), direkt in die Switch statt ins Dock. Im Geräte-Manager bei „Android“ den [Google-USB-Treiber](https://developer.android.com/studio/run/win-usb) wählen |
-| Übertragung endet bei 47 % | Normal, wenn die Switch Erfolg meldet |
-| „LineageOS ist noch nicht installiert“ | Reihenfolge einhalten |
-| „Benoetigt Android 15 (SDK 35)“ | Falsche LineageOS-Version. DMC TV OS 1.4 passt nur zu 22.2 |
-| Play Store fehlt | Google Apps müssen vor dem ersten Start installiert sein. Ab Schritt 4 wiederholen |
+| Black screen after RCM loader | Insert card fully and resend the payload |
+| DMC TV OS missing in Hekate | Check More Configs; bootloader/ini/android.ini must be on the card |
+| PC cannot find the Switch | Try USB-A to USB-C directly on the Switch, not the dock; select the [Google USB driver](https://developer.android.com/studio/run/win-usb) for Android in Device Manager |
+| Transfer stops at 47% | Normal if recovery reports success |
+| “LineageOS ist noch nicht installiert” | Follow package order |
+| “Benoetigt Android 15 (SDK 35)” | Wrong LineageOS version; DMC TV OS 1.4 requires 22.2 |
+| No Play Store | Google Apps must be installed before first boot; repeat step 4 |
 
-## Von Hand statt mit dem Skript
+## Manual setup
 
-Für Linux, macOS oder falls das Skript nicht läuft:
+For Linux, macOS or if the script fails:
 
-1. [Hekate 6.5.6](https://github.com/CTCaer/hekate/releases/tag/v6.5.6): Ordner `bootloader` aus der ZIP auf die Karte, `hekate_ctcaer_6.5.6.bin` als `payload.bin` für den RCM Loader.
-2. [LineageOS 22.2 für nx_tab](https://download.lineageos.org/devices/nx_tab/builds): `boot.img`, `recovery.img`, `nx-plat.dtimg` nach `switchroot/install/`, dazu `bl31.bin`, `bl33.bin`, `boot.scr` nach `switchroot/android/`.
-3. Aus dem Ordner `Dateien`: `android.ini` nach `bootloader/ini/`, `hekate_ipl.ini` nach `bootloader/`, beide `.bmp` nach `switchroot/android/`.
-4. [MindTheGapps 15 arm64](https://github.com/MindTheGapps/15.0.0-arm64/releases) laden.
-5. In Schritt 4 statt `INSTALLIEREN.bat` je Paket `adb sideload DATEI.zip` ausführen: LineageOS, MindTheGapps, `Dateien/DMC-TV-OS-Addon.zip`.
+1. Download [Hekate 6.5.6](https://github.com/CTCaer/hekate/releases/tag/v6.5.6). Copy bootloader to the SD card and use hekate_ctcaer_6.5.6.bin as payload.bin for the loader.
+2. Download [LineageOS 22.2 for nx_tab](https://download.lineageos.org/devices/nx_tab/builds). Place boot.img, recovery.img and nx-plat.dtimg in switchroot/install/; place bl31.bin, bl33.bin and boot.scr in switchroot/android/.
+3. From Dateien, copy android.ini to bootloader/ini/, hekate_ipl.ini to bootloader/, and both BMP files to switchroot/android/.
+4. Download [MindTheGapps 15 arm64](https://github.com/MindTheGapps/15.0.0-arm64/releases).
+5. Instead of INSTALLIEREN.bat in step 4, use adb sideload FILE.zip for each package: LineageOS, MindTheGapps, Dateien/DMC-TV-OS-Addon.zip.
 
-Grundlage ist die [offizielle LineageOS-Anleitung](https://wiki.lineageos.org/devices/nx_tab/install/variant1/).
+Based on the [official LineageOS installation guide](https://wiki.lineageos.org/devices/nx_tab/install/variant1/). File names remain as supplied in v1.4.

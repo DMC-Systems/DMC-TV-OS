@@ -1,56 +1,56 @@
-# Änderungen
+# Changelog
 
-## RetroDMC 0.2 (25.12.2026)
+## RetroDMC 0.2 (2026-12-25)
 
-- Wii U als experimentelle Konsole (Cemu), dafür Vulkan-Ausgabe in der Emulator-Laufzeit
-- Renderziel und Rückgabe-Bild für Vulkan-Kerne, OpenGL-Kerne unverändert
+- Experimental Wii U support (Cemu), with Vulkan output in the emulator runtime
+- Render target and returned frame for Vulkan cores; OpenGL cores unchanged
 
-## 1.4 (25.12.2026)
+## 1.4 (2026-12-25)
 
-- **RetroDMC 0.1:** Gaming-Zentrale mit Android-Spielen, 17 Konsolen, Netzwerkfreigabe, Homebrew Store, Themes und Statistik, siehe `RETRODMC.md`
-- Launcher: RetroDMC in der App-Übersicht, angelernte Tasten gelten auch dort
-- GameMapper lässt sich aus RetroDMC öffnen und führt dorthin zurück. In RetroDMC schaltet er den Mausmodus der Joy-Cons aus.
-- WLAN-Update überträgt große Apps in Stücken und richtet die Rechte von RetroDMC ein
-- System-Add-on 1.4 enthält RetroDMC
+- **RetroDMC 0.1:** Gaming hub with Android games, 17 consoles, network sharing, Homebrew Store, themes and statistics; see [RetroDMC](RETRODMC.md).
+- Launcher: RetroDMC in the app overview; learned button mappings apply there too.
+- GameMapper can be opened from RetroDMC and returns to it. It disables Joy-Con mouse mode within RetroDMC.
+- Wi-Fi updates transfer large apps in chunks and configure RetroDMC permissions.
+- The original 1.4 system add-on included RetroDMC; the GitHub release provides RetroDMC as source code.
 
-## 1.3 (24.12.2026)
+## 1.3 (2026-12-24)
 
-- **Profile:** Nach dem Einschalten fragt DMC TV OS „Wer schaut?“. Bis zu sechs Benutzer mit eigenen Favoriten und eigenem Design, siehe `PROFILE.md`
-- Hilfe zum Entfernen der Android-Code-Abfrage, Wisch-Sperrbildschirm wird übersprungen
-- **Updates über WLAN** vom PC, einmalige Einrichtung per Kabel
+- **Profiles:** “Who's watching?” on startup, with up to six users and individual favorites and appearance; see [Profiles](PROFILE.md).
+- Help removing the Android PIN prompt; swipe lock screen is skipped.
+- **Wi-Fi updates** from a PC, with one-time USB setup.
 
-## 1.2.2 (24.12.2026)
+## 1.2.2 (2026-12-24)
 
-- GameMapper schaltet den Mausmodus der Joy-Cons während Mapping und Editor aus. Rechter Stick und ZR kommen dadurch im Spiel an.
+- GameMapper disables Joy-Con mouse mode during mapping and editing so the right stick and ZR reach the game.
 
-## 1.2.1 (24.12.2026)
+## 1.2.1 (2026-12-24)
 
-- Mausklicks der Joy-Cons brechen laufende Berührungen nicht mehr ab
-- Lage des Touchscreens wird je Auflösung gespeichert, das Einschalten geht schneller
+- Joy-Con mouse clicks no longer interrupt active touches.
+- Touchscreen position is saved per resolution for faster activation.
 
-## 1.2 (24.12.2026)
+## 1.2 (2026-12-24)
 
-- **DMC GameMapper:** Touch-Spiele mit dem Controller steuern, mit Multi-Touch, transparentem Editor und Profilen
-- Neuer Bereich **Einstellungen → Gaming** mit Profilen, Controller-Test, Kalibrierung, Tastenkombinationen, Import, Export und Diagnose
-- Neuer Touch-Dienst `dmc_touchd` im System-Add-on
-- DMC Remote bedient auch den Mapping-Editor
-- Der DMC-Systemdienst wertet jetzt Controller-Tasten aus und erkennt die App im Vordergrund. Bildschirminhalte liest er weiterhin nicht.
-- Lange Einstellungslisten laufen nicht mehr über die Kopfzeile
+- **DMC GameMapper:** controller support for touch games, including multi-touch, transparent editor and profiles.
+- New Settings → Gaming section with profiles, controller testing, calibration, shortcuts, import, export and diagnostics.
+- New `dmc_touchd` touch service in the system add-on.
+- DMC Remote supports the mapping editor.
+- The DMC system service processes controller input and detects the foreground app without reading screen content.
+- Long settings lists no longer overflow the header.
 
-## 1.1 (24.12.2026)
+## 1.1 (2026-12-24)
 
-- **DMC Remote:** Smartphone-Fernbedienung als Web-App direkt aus DMC TV OS, dazu eine Android-App
-- Neuer Bereich **Einstellungen → Smartphone-Fernbedienung** mit QR-Code, Kopplungscode und Geräteliste
-- Der bisherige Dienst „DMC Power-Menü“ heißt jetzt „DMC Power-Menü und Fernbedienung“ und führt Tasten, Zeiger und Texteingabe aus
-- DMC Stream: Wiedergabe, Pause und Spulen per Fernbedienung, Zeiger beschleunigt bei schnellem Tippen
-- Die Home-Taste schließt offene Menüs im Launcher
+- **DMC Remote:** smartphone web remote hosted directly by DMC TV OS, plus an Android app.
+- New smartphone remote settings with QR code, pairing code and device list.
+- Power Menu service expanded to handle remote buttons, pointer and text input.
+- DMC Stream: remote playback, pause and seeking; pointer accelerates during rapid taps.
+- Home button closes open launcher menus.
 
-## 1.0 (23.12.2026)
+## 1.0 (2026-12-23)
 
-- DMC-TV-Launcher: Home, Apps, Mediathek, Einstellungen, Suche, Favoriten, Power-Menü, Controller-Test
-- Controller-Tastatur für alle Apps
-- Anlernen der Nintendo-Tasten beim ersten Start
-- DMC Stream für Android mit integriertem Browser, Zeigersteuerung, Werbefilter, Popup-Sperre und Verlauf
-- Logo, Icons, Bootlogo, Startanimation
-- System-Add-on für die LineageOS-Recovery
-- Booteintrag „DMC TV OS“ für Hekate 6.5.6
+- DMC TV Launcher: Home, Apps, Media Library, Settings, Search, Favorites, Power Menu, Controller Test
+- Controller keyboard for all apps
+- Nintendo button learning during first launch
+- DMC Stream for Android with browser, cursor controls, ad filtering, pop-up blocking and history
+- Logo, icons, boot logo and animation
+- System add-on for LineageOS recovery
+- DMC TV OS boot entry for Hekate 6.5.6
