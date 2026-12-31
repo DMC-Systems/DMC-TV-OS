@@ -9,7 +9,7 @@
 
 **Streaming · Gaming · Entertainment for Nintendo Switch**
 
-[Download](https://github.com/DMC-Systems/DMC-TV-OS/releases/tag/v1.4) · [Installation](#installation) · [Features](#interface) · [Screenshots](Documentation/GALLERY.md) · [Changelog](Documentation/CHANGELOG.md)
+[Download](https://github.com/DMC-Systems/DMC-TV-OS/releases/tag/v1.4) · [Installation](#installation) · [Features](#interface) · [Screenshots](docs/GALLERY.md) · [Changelog](CHANGELOG.md)
 
 | Version | Platform | Base |
 | :---: | :---: | :---: |
@@ -19,9 +19,9 @@
 
 DMC TV OS turns an **unpatched Nintendo Switch V1** into a streaming and gaming device for your TV. It combines a custom TV interface and apps built on [LineageOS 22.2 for nx_tab](https://wiki.lineageos.org/devices/nx_tab/) (Android 15), booting from the SD card through [Hekate](https://github.com/CTCaer/hekate). The system runs entirely from the SD card, leaving the Switch's internal storage untouched when following the installation guide.
 
-![DMC TV OS home screen](Documentation/Screenshots/01-home.png)
+![DMC TV OS home screen](docs/screenshots/01-home.png)
 
-[Explore the full screenshot gallery](Documentation/GALLERY.md)
+[Explore the full screenshot gallery](docs/GALLERY.md)
 
 ## Installation
 
@@ -117,7 +117,7 @@ Based on the [official LineageOS installation guide](https://wiki.lineageos.org/
 
 | Profile selection | App library |
 | :---: | :---: |
-| [![Profile selection](Documentation/Screenshots/02-profiles.png)](Documentation/Screenshots/02-profiles.png) | [![App library](Documentation/Screenshots/03-app-library.png)](Documentation/Screenshots/03-app-library.png) |
+| [![Profile selection](docs/screenshots/02-profiles.png)](docs/screenshots/02-profiles.png) | [![App library](docs/screenshots/03-app-library.png)](docs/screenshots/03-app-library.png) |
 
 - Home screen with large tiles, favorites, recently used apps and search
 - “Who's watching?” profile selection for up to six users, each with individual favorites and appearance; installed apps and accounts are shared
@@ -132,7 +132,7 @@ Streaming apps such as Netflix, Disney+, Prime Video, YouTube, Twitch, Crunchyro
 
 ## DMC Stream
 
-![DMC Stream category selection](Documentation/Screenshots/04-dmc-stream.png)
+![DMC Stream category selection](docs/screenshots/04-dmc-stream.png)
 
 <img src="Assets/AppIcons/dmcstream.png" alt="DMC Stream" width="72" align="right">
 
@@ -148,7 +148,7 @@ A dedicated TV-friendly browser for movies, series and anime. Three large tiles 
 
 ## DMC GameMapper
 
-![GameMapper settings](Documentation/Screenshots/06-gamemapper.png)
+![GameMapper settings](docs/screenshots/06-gamemapper.png)
 
 Play touch-based Android games using a controller. Map buttons and sticks to simultaneous touch inputs.
 
@@ -167,11 +167,11 @@ Play touch-based Android games using a controller. Map buttons and sticks to sim
 
 Some games permit touch input only under their rules. Check before using the mapper to avoid account restrictions.
 
-[GameMapper guide](Documentation/DMC_GAMEMAPPER.md)
+[GameMapper guide](docs/DMC_GAMEMAPPER.md)
 
 ## RetroDMC
 
-![RetroDMC preview](Documentation/retrodmc_vorschau.jpg)
+![RetroDMC preview](docs/screenshots/09-retrodmc.jpg)
 
 A RetroPie-inspired gaming hub combining Android games and classic consoles in a controller-friendly interface.
 
@@ -190,7 +190,7 @@ A RetroPie-inspired gaming hub combining Android games and classic consoles in a
 
 Games and BIOS files are not included. RetroDMC is supplied as source code and must be built separately.
 
-[RetroDMC guide](Documentation/RETRODMC.md)
+[RetroDMC guide](docs/RETRODMC.md)
 
 ## DMC Remote
 
@@ -204,7 +204,7 @@ Turn your smartphone into a remote control without a cloud service or account. S
 - Standby, wake and shutdown
 - Local network access for paired devices only
 
-[DMC Remote guide](Documentation/DMC_REMOTE.md)
+[DMC Remote guide](docs/DMC_REMOTE.md)
 
 ## Controller compatibility
 
@@ -218,7 +218,7 @@ Emulators have been tested primarily in the Android emulator on PC. Master Syste
 
 Known limitations:
 
-- Widevine L3 DRM may limit streaming resolution. See [streaming compatibility](Documentation/STREAMING_COMPATIBILITY.md).
+- Widevine L3 DRM may limit streaming resolution. See [streaming compatibility](docs/STREAMING_COMPATIBILITY.md).
 - A full shutdown requires the RCM loader again; standby is suitable for daily use.
 - LineageOS system updates remove the add-on. Reinstall `DMC-TV-OS-Addon.zip` through recovery afterward.
 - The GameMapper touch service runs in the SELinux `su` domain because LineageOS does not provide a dedicated domain.
@@ -228,26 +228,26 @@ Known limitations:
 
 | Media library | Quick menu |
 | :---: | :---: |
-| [![Media library](Documentation/Screenshots/05-media-library.png)](Documentation/Screenshots/05-media-library.png) | [![Quick menu](Documentation/Screenshots/07-quick-menu.png)](Documentation/Screenshots/07-quick-menu.png) |
+| [![Media library](docs/screenshots/05-media-library.png)](docs/screenshots/05-media-library.png) | [![Quick menu](docs/screenshots/07-quick-menu.png)](docs/screenshots/07-quick-menu.png) |
 
-[View all screenshots at full size](Documentation/GALLERY.md).
+[View all screenshots at full size](docs/GALLERY.md).
 
 ## Documentation
 
 | Area | Guide |
 | --- | --- |
 | Installation | [SD card setup](#installation) |
-| Profiles | [User profiles](Documentation/PROFILE.md) |
-| Remote control | [DMC Remote](Documentation/DMC_REMOTE.md) |
-| Gaming | [GameMapper](Documentation/DMC_GAMEMAPPER.md) · [RetroDMC](Documentation/RETRODMC.md) |
-| Updates | [Wi-Fi updates](Documentation/WLAN_UPDATE.md) |
-| Streaming | [Compatibility](Documentation/STREAMING_COMPATIBILITY.md) |
-| Development | [Build guide](Documentation/BUILD_GUIDE.md) |
-| Support | [Troubleshooting](Documentation/TROUBLESHOOTING.md) |
+| Profiles | [User profiles](docs/PROFILES.md) |
+| Remote control | [DMC Remote](docs/DMC_REMOTE.md) |
+| Gaming | [GameMapper](docs/DMC_GAMEMAPPER.md) · [RetroDMC](docs/RETRODMC.md) |
+| Updates | [Wi-Fi updates](docs/WIFI_UPDATE.md) |
+| Streaming | [Compatibility](docs/STREAMING_COMPATIBILITY.md) |
+| Development | [Build guide](docs/BUILD_GUIDE.md) |
+| Support | [Troubleshooting](docs/TROUBLESHOOTING.md) |
 
 ## Building from source
 
-See the [build guide](Documentation/BUILD_GUIDE.md).
+See the [build guide](docs/BUILD_GUIDE.md).
 
 ## Disclaimer
 
