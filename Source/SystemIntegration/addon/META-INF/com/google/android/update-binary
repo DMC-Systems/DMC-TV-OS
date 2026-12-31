@@ -1,0 +1,49 @@
+#!/sbin/sh
+# DMC TV OS - System-Add-on fuer LineageOS 22.2 (nx_tab). Aufbau nach dem Vorbild des MindTheGapps-Installers.
+# Schreibt nur DMC-Dateien in die Android-Partition "product" auf der SD-Karte. NAND/eMMC wird nicht angefasst.
+OUTFD="/proc/self/fd/$2"; ZIP="$3"; W=/tmp/dmc
+ui() { echo "ui_print $1" > "$OUTFD"; echo "ui_print" > "$OUTFD"; }
+finish() { cd /; [ -n "$MOUNTED" ] && { sync; umount /mnt/dmc_product; }; umount /mnt/dmc_system 2>/dev/null; rm -rf "$W"; }
+fail() { ui "FEHLER: $1"; ui "Es wurde nichts Unvollstaendiges aktiviert. Siehe TROUBLESHOOTING.md."; finish; exit 1; }
+prop() { grep -m 1 "^$2=" "$1" | cut -d= -f2; }
+
+ui "=============================="; ui " DMC TV OS 1.4 - System-Add-on"; ui "=============================="
+[ "$(getprop ro.boot.dynamic_partitions)" = "true" ] || fail "Keine dynamischen Partitionen. Falsches Geraet?"
+SLOT="$(getprop ro.boot.slot_suffix)"
+SYS="/dev/block/mapper/system$SLOT"; PROD="/dev/block/mapper/product$SLOT"
+[ -b "$SYS" ] && [ -b "$PROD" ] || fail "LineageOS ist noch nicht installiert."
+
+rm -rf "$W"; mkdir -p "$W" /mnt/dmc_system /mnt/dmc_product; cd "$W" || fail "Kein temporaerer Speicher."
+unzip -o "$ZIP" -d "$W" > /dev/null || fail "ZIP ist beschaedigt."
+chmod 755 "$W/toybox"; T="$W/toybox"
+$T sha256sum -c files.sha256 > /dev/null 2>&1 || fail "Pruefsumme stimmt nicht."
+
+mount -o ro "$SYS" /mnt/dmc_system || fail "System nicht lesbar."
+SDK="$(prop /mnt/dmc_system/system/build.prop ro.build.version.sdk)"
+[ "$SDK" = "35" ] || fail "Benoetigt Android 15 (SDK 35), gefunden: $SDK"
+umount /mnt/dmc_system
+
+umount /product 2>/dev/null
+$T blockdev --setrw "$PROD"
+mount -o rw "$PROD" /mnt/dmc_product || fail "Partition product ist nicht beschreibbar."
+MOUNTED=1; P=/mnt/dmc_product
+NEED="$($T du -sk product | $T cut -f1)"; FREE="$($T df -k $P | $T tail -1 | $T tr -s ' ' | $T cut -d' ' -f4)"
+NEED=$((NEED + 4096)); [ "$FREE" -gt "$NEED" ] || fail "Zu wenig Platz: $NEED KB noetig, $FREE KB frei."
+
+ui "Kopiere Launcher, DMC Stream, GameMapper und Startanimation"
+$T find product -type d -exec $T chmod 755 {} +; $T find product -type f -exec $T chmod 644 {} +; $T chmod 755 product/bin/dmc_touchd
+$T chown -R 0:0 product; $T chcon -R u:object_r:system_file:s0 product
+$T cp --preserve=a -r product/* $P/ || fail "Kopieren fehlgeschlagen."
+# RetroDMC ist gross. Passt es nicht in die Partition, bleibt alles andere gueltig und die App laesst sich spaeter mit adb installieren.
+if [ -f retro/RetroDMC.apk ]; then
+RN="$($T du -k retro/RetroDMC.apk | $T cut -f1)"; FREE="$($T df -k $P | $T tail -1 | $T tr -s ' ' | $T cut -d' ' -f4)"
+if [ "$FREE" -gt $((RN + 8192)) ]; then
+  ui "Kopiere RetroDMC"
+  $T mkdir -p $P/app/RetroDMC && $T cp retro/RetroDMC.apk $P/app/RetroDMC/RetroDMC.apk && $T chown -R 0:0 $P/app/RetroDMC && $T chmod 755 $P/app/RetroDMC && $T chmod 644 $P/app/RetroDMC/RetroDMC.apk && $T chcon -R u:object_r:system_file:s0 $P/app/RetroDMC || { $T rm -rf $P/app/RetroDMC; fail "RetroDMC konnte nicht kopiert werden."; }
+else ui "RetroDMC passt nicht in die Systempartition. Bitte danach mit adb installieren."; fi
+fi
+sync
+( cd $P && $T sha256sum -c "$W/product.sha256" ) > /dev/null 2>&1 || fail "Kopierte Dateien sind fehlerhaft."
+finish
+ui "Fertig. DMC TV OS ist der Startbildschirm."
+exit 0

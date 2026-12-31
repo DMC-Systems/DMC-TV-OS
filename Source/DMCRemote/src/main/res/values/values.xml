@@ -1,0 +1,9 @@
+<resources>
+    <color name="bg">#0A0A0C</color>
+    <style name="Remote" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorAccent">#E50914</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+    </style>
+</resources>

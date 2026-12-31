@@ -1,0 +1,81 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <!-- Smartphone-Fernbedienung: lokaler Webserver, Name im Heimnetz, Erreichbarkeit im Standby. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="de.dmc.permission.REMOTE" />
+    <permission android:name="de.dmc.permission.REMOTE" android:label="DMC Fernbedienung" android:protectionLevel="signature" />
+    <!-- Schaltet auf Wunsch den eigenen Systemdienst ein; wirksam mit System-Add-on oder UPDATE_SWITCH.bat. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <!-- Nur wirksam, wenn das System-Add-on den Launcher als privilegierte App installiert. -->
+    <uses-permission android:name="android.permission.REBOOT" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.SHUTDOWN" tools:ignore="ProtectedPermissions" />
+
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:appCategory="productivity"
+        android:banner="@drawable/banner"
+        android:icon="@mipmap/ic_launcher"
+        android:label="DMC TV OS"
+        android:theme="@style/Dmc">
+        <!-- Prioritaet zaehlt nur bei Systeminstallation: dann ist DMC TV OS ohne Rueckfrage Startbildschirm. -->
+        <activity
+            android:name=".MainActivity"
+            android:clearTaskOnLaunch="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboard|keyboardHidden|navigation|uiMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:resumeWhilePausing="true"
+            android:screenOrientation="userLandscape"
+            android:stateNotNeeded="true"
+            android:windowSoftInputMode="adjustNothing">
+            <intent-filter android:priority="2">
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ControllerTestActivity" android:exported="false" android:screenOrientation="userLandscape"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboard|keyboardHidden|navigation" />
+        <activity android:name=".mapper.PadActivity" android:exported="false" android:screenOrientation="userLandscape"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboard|keyboardHidden|navigation" />
+        <activity android:name=".mapper.MapActivity" android:exported="true" android:excludeFromRecents="true" android:taskAffinity="" android:permission="de.dmc.permission.REMOTE" android:theme="@style/DmcClear">
+            <intent-filter><action android:name="de.dmc.action.MAP_GAME" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+        </activity>
+        <activity android:name=".PlayerActivity" android:exported="false" android:screenOrientation="userLandscape"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboard|keyboardHidden|navigation" />
+        <!-- "Wer schaut?": eigene Aufgabe ueber der laufenden App, damit diese danach unveraendert weiterlaeuft. -->
+        <activity android:name=".ProfileActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="singleTask" android:taskAffinity=""
+            android:screenOrientation="userLandscape" android:windowSoftInputMode="adjustNothing"
+            android:configChanges="keyboard|keyboardHidden|navigation|uiMode" />
+        <activity android:name=".remote.WakeActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@style/DmcClear" />
+        <!-- Liest keine Bildschirminhalte. Dient fuer Standby, Power-Menue und die Smartphone-Fernbedienung. -->
+        <service android:name=".PowerService" android:exported="true" android:label="DMC Power-Menü und Fernbedienung"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/power_service" />
+        </service>
+        <service android:name=".DmcKeyboard" android:exported="true" android:label="DMC Controller-Tastatur"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter><action android:name="android.view.InputMethod" /></intent-filter>
+            <meta-data android:name="android.view.im" android:resource="@xml/keyboard" />
+        </service>
+    </application>
+</manifest>

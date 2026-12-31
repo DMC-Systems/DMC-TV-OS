@@ -1,0 +1,1477 @@
+[
+ {
+  "id": "2048gb",
+  "title": "2048gb",
+  "dev": "Sanqui",
+  "sys": "gb",
+  "tags": [
+   "Puzzle"
+  ],
+  "desc": "",
+  "license": "Zlib",
+  "repo": "https://github.com/Sanqui/2048-gb",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/2048gb/2048.gb",
+  "file": "2048gb.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/2048gb/1.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/2048gb/2.png"
+  ],
+  "sha": "3ea2376b15b34bd26b10e6b31d2753bf8b086098dbdb5ee84d9c0f03d66d3d7f",
+  "size": 32768,
+  "year": ""
+ },
+ {
+  "id": "5-mazes",
+  "title": "5 mazes",
+  "dev": "godai / Gniazdo Światów",
+  "sys": "gb",
+  "tags": [
+   "Puzzle"
+  ],
+  "desc": "Help Alice get through mazes, each one larger and more difficult!",
+  "license": "CC-BY-SA 4.0",
+  "repo": "https://github.com/godai78/5-Mazes",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/5-mazes/5%20mazes.gb",
+  "file": "5 mazes.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/5-mazes/5_mazes.jpg",
+   "https://hh3.gbdev.io/static/database-gb/entries/5-mazes/5_mazes_cover.png"
+  ],
+  "sha": "4cb6a4a021056164dfad11ba041cb1c36d7453d2ebe6bb7fa9fe4b3eadbc4c60",
+  "size": 262144,
+  "year": ""
+ },
+ {
+  "id": "5-mazes-master-levels",
+  "title": "5 mazes: Master levels",
+  "dev": "godai / Gniazdo Światów",
+  "sys": "gb",
+  "tags": [
+   "Puzzle"
+  ],
+  "desc": "Help Alice get the ultimate set of largest mazes!",
+  "license": "CC-BY-SA 4.0",
+  "repo": "https://github.com/godai78/5-mazes-Master-levels",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/5-mazes-master-levels/5%20mazes%20Master%20levels.gb",
+  "file": "5 mazes Master levels.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/5-mazes-master-levels/5_mazes_master_levels.jpg",
+   "https://hh3.gbdev.io/static/database-gb/entries/5-mazes-master-levels/5_mazes_master_levels_cover.png"
+  ],
+  "sha": "abc7cb1a6f83a8770822c189dc2a978116a025cd393106791e1b6c977c8b4034",
+  "size": 524288,
+  "year": ""
+ },
+ {
+  "id": "5-more-mazes",
+  "title": "5 more mazes",
+  "dev": "godai / Gniazdo Światów",
+  "sys": "gb",
+  "tags": [
+   "Puzzle"
+  ],
+  "desc": "Help Alice get through mazes, each one larger and more difficult!",
+  "license": "CC-BY-SA 4.0",
+  "repo": "https://github.com/godai78/5-more-mazes",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/5-more-mazes/5%20more%20mazes.gb",
+  "file": "5 more mazes.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/5-more-mazes/5_more_mazes.jpg",
+   "https://hh3.gbdev.io/static/database-gb/entries/5-more-mazes/5_more_mazes_cover.png"
+  ],
+  "sha": "95d095823ecbf9f31482e7981a06e34a1d5b966d4a5b62bf89f4f89b2f1cf318",
+  "size": 262144,
+  "year": ""
+ },
+ {
+  "id": "a-slime-travel",
+  "title": "A Slime Travel",
+  "dev": "Dribble Studios",
+  "sys": "gbc",
+  "tags": [
+   "Platform"
+  ],
+  "desc": "",
+  "license": "Zlib",
+  "repo": "",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/a-slime-travel/aslimetravel.gbc",
+  "file": "A Slime Travel.gbc",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/a-slime-travel/aslimetravel0.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/a-slime-travel/aslimetravel1.bmp",
+   "https://hh3.gbdev.io/static/database-gb/entries/a-slime-travel/aslimetravel2.bmp"
+  ],
+  "sha": "a92919a1e0d78683f0a245de55d3fc1a0fc07df74a758084ab2e552cb3bc115c",
+  "size": 262144,
+  "year": ""
+ },
+ {
+  "id": "aevilia",
+  "title": "Aevilia",
+  "dev": "ISSOtm, Kai, Parzival, Charmy",
+  "sys": "gbc",
+  "tags": [
+   "RPG"
+  ],
+  "desc": "",
+  "license": "Apache-2.0",
+  "repo": "https://github.com/ISSOtm/Aevilia-GB",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/aevilia/aevilia.gbc",
+  "file": "Aevilia.gbc",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/aevilia/aevilia1.png"
+  ],
+  "sha": "67e784ed61846bc84bfe9f45b9da343371eec6b896ed1b945b64c0aec7aa735b",
+  "size": 131072,
+  "year": ""
+ },
+ {
+  "id": "airaki",
+  "title": "Airaki",
+  "dev": "furrtek",
+  "sys": "gb",
+  "tags": [
+   "RPG",
+   "Puzzle"
+  ],
+  "desc": "",
+  "license": "GPL-3.0-or-later",
+  "repo": "https://github.com/furrtek/Airaki",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/airaki/airaki.gb",
+  "file": "Airaki.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/airaki/screenshot.png"
+  ],
+  "sha": "fd8fe6e023d9969935e05e7469c0f687f34a430d1a71fdeb5bb30183ce1ea2dd",
+  "size": 32768,
+  "year": ""
+ },
+ {
+  "id": "airplanz",
+  "title": "AIRPLANZ",
+  "dev": "NotImplementedLife",
+  "sys": "gb",
+  "tags": [
+   "Puzzle"
+  ],
+  "desc": "Battleship-like game for Gameboy written in Assembly",
+  "license": "GPL-3.0-only",
+  "repo": "https://github.com/NotImplementedLife/AIRPLANZ",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/airplanz/AIRPLANZ.gb",
+  "file": "AIRPLANZ.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/airplanz/screenshot.png"
+  ],
+  "sha": "736b821e17f5509d9b0088289977e1232e18338cad923f3e5588300d8622a662",
+  "size": 32768,
+  "year": ""
+ },
+ {
+  "id": "annalog",
+  "title": "Annalog",
+  "dev": "Matthew Steele, Jon Moran, The Retro Room",
+  "sys": "nes",
+  "tags": [
+   "adventure",
+   "metroidvania",
+   "puzzle",
+   "open-source"
+  ],
+  "desc": "A Metroidvania for the NES with programming puzzles. Anna explores the ruins of a fallen high-tech civilization buried under her village, and reprograms the abandoned machines she finds (elevators, cranes, weapons) to get through. Puzzles are open-ended and can be solved in many ways; no coding experience is needed, as the game introduces new programming commands one at a time as you explore.\nThe world has thirteen regions, each with its own music, and eight bosses. There is an in-game minimap, the game saves automatically at doors, passages and machine consoles, and the story has three endings. It is written in about 120,000 lines of 6502 assembly by a solo developer over four years. A physical edition is published by The Retro Room.\nControls: the D-Pad moves Anna and lets her look up or down, A jumps, B uses devices, picks up items, enters doors, reads signs and talks to characters, Se",
+  "license": "GPL-3.0-or-later",
+  "repo": "https://github.com/mdsteele/annalog",
+  "url": "https://hh3.gbdev.io/static/database-nes/entries/annalog/annalog.nes",
+  "file": "Annalog.nes",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-nes/entries/annalog/screenshot1.png",
+   "https://hh3.gbdev.io/static/database-nes/entries/annalog/screenshot2.png",
+   "https://hh3.gbdev.io/static/database-nes/entries/annalog/screenshot4.png"
+  ],
+  "sha": "4f485e6583b3543ec6976c618c0bcfccd2a164ed7018cf92ff8c0f27b507061d",
+  "size": 393232,
+  "year": "2026"
+ },
+ {
+  "id": "attack-on-voxelburg",
+  "title": "Attack on Voxelburg",
+  "dev": "nuclear",
+  "sys": "gba",
+  "tags": [
+   "Action",
+   "gbajam22"
+  ],
+  "desc": "GameBoy Advance terrain shooter game for the gbajam22",
+  "license": "GPL-3.0-or-later",
+  "repo": "https://github.com/MutantStargoat/voxelburg",
+  "url": "https://hh3.gbdev.io/static/database-gba/entries/attack-on-voxelburg/voxelburg_jam.gba",
+  "file": "Attack on Voxelburg.gba",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gba/entries/attack-on-voxelburg/cover.png",
+   "https://hh3.gbdev.io/static/database-gba/entries/attack-on-voxelburg/LZEDoI.png",
+   "https://hh3.gbdev.io/static/database-gba/entries/attack-on-voxelburg/R2B3RA.png"
+  ],
+  "sha": "9522f3e7a89640616c5397cf259785a85839692df9099a6caf73cc8a422a80ec",
+  "size": 827676,
+  "year": "2022"
+ },
+ {
+  "id": "big2small",
+  "title": "Big2Small",
+  "dev": "mdsteele",
+  "sys": "gb",
+  "tags": [
+   "Puzzle"
+  ],
+  "desc": "",
+  "license": "GPL-3.0-or-later",
+  "repo": "https://github.com/mdsteele/big2small",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/big2small/big2small.gb",
+  "file": "Big2Small.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/big2small/screenshot1.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/big2small/screenshot2.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/big2small/screenshot3.png"
+  ],
+  "sha": "59c096333f93c12c8eb25a5fcffa2be15001abcd5d20b9a82c2bc2dae7e625b2",
+  "size": 65536,
+  "year": "2021"
+ },
+ {
+  "id": "bit_bang",
+  "title": "Bit Bang",
+  "dev": "StudioGuma",
+  "sys": "gb",
+  "tags": [
+   "Puzzle"
+  ],
+  "desc": "A numbers game",
+  "license": "GPL-3.0-or-later",
+  "repo": "https://github.com/StudioGuma/bit_bang",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/bit_bang/bit_bang.gb",
+  "file": "Bit Bang.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/bit_bang/bit_bang_logo.png"
+  ],
+  "sha": "2a4e25370cab3fa7b76a7ca630321b585be70aa4030ac776228c0641154c7735",
+  "size": 32768,
+  "year": "2024"
+ },
+ {
+  "id": "carazu",
+  "title": "Carazu",
+  "dev": "Martin Holtkamp",
+  "sys": "gb",
+  "tags": [
+   "Platform"
+  ],
+  "desc": "",
+  "license": "GPL-3.0-or-later",
+  "repo": "https://github.com/mholtkamp/carazu",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/carazu/carazu.gb",
+  "file": "Carazu.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/carazu/screenshot01.bmp",
+   "https://hh3.gbdev.io/static/database-gb/entries/carazu/screenshot02.bmp"
+  ],
+  "sha": "eef9dea9ecba15be7b21f3495e8c8bad937a0b2245cac09eec8baf61dfc91fb5",
+  "size": 262144,
+  "year": ""
+ },
+ {
+  "id": "croom",
+  "title": "Concentration Room",
+  "dev": "Damian Yerrick",
+  "sys": "nes",
+  "tags": [
+   "Puzzle"
+  ],
+  "desc": "",
+  "license": "GPL-3.0-or-later",
+  "repo": "https://github.com/pinobatch/croom-nes",
+  "url": "https://hh3.gbdev.io/static/database-nes/entries/croom/croom.nes",
+  "file": "Concentration Room.nes",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-nes/entries/croom/croom-title.png",
+   "https://hh3.gbdev.io/static/database-nes/entries/croom/croom-play-1p.png",
+   "https://hh3.gbdev.io/static/database-nes/entries/croom/croom-ethan.png"
+  ],
+  "sha": "9b0b1e9b14b07a2e69db287e04f711e16af42b6cc85523b66bdfa640df80507a",
+  "size": 24592,
+  "year": "2010"
+ },
+ {
+  "id": "life-gb",
+  "title": "Conways Game of Life",
+  "dev": "xoxo_grease",
+  "sys": "gb",
+  "tags": [
+   "Simulation",
+   "Demo"
+  ],
+  "desc": "",
+  "license": "MIT",
+  "repo": "https://github.com/Brehana/LIFE_gb",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/life-gb/life.gb",
+  "file": "Conways Game of Life.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/life-gb/splash.png"
+  ],
+  "sha": "b739ec5b2bb72b547243680429d776277b0a98fa9994b196a016a378278c694b",
+  "size": 32768,
+  "year": ""
+ },
+ {
+  "id": "crystal-lake",
+  "title": "Crystal Lake",
+  "dev": "VHVS",
+  "sys": "gb",
+  "tags": [
+   "Action",
+   "Puzzle"
+  ],
+  "desc": "",
+  "license": "Zlib",
+  "repo": "",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/crystal-lake/CrystalLake.gb",
+  "file": "Crystal Lake.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/crystal-lake/crystallake-1.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/crystal-lake/crystallake-2.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/crystal-lake/crystallake-3.png"
+  ],
+  "sha": "1688e11265c729eecbd26e46c4090dfcdcb79637800b8ca92d6c3170684826c5",
+  "size": 1048576,
+  "year": "2020"
+ },
+ {
+  "id": "cybercoaster",
+  "title": "Cybercoaster",
+  "dev": "Fizzer & noby",
+  "sys": "nes",
+  "tags": [],
+  "desc": "",
+  "license": "CC-BY-4.0",
+  "repo": "",
+  "url": "https://hh3.gbdev.io/static/database-nes/entries/cybercoaster/cybercoaster.nes",
+  "file": "Cybercoaster.nes",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-nes/entries/cybercoaster/cybercoaster_000.png",
+   "https://hh3.gbdev.io/static/database-nes/entries/cybercoaster/cybercoaster_001.png",
+   "https://hh3.gbdev.io/static/database-nes/entries/cybercoaster/cybercoaster_002.png"
+  ],
+  "sha": "40a7631e1ae15b2120437f080b623ea23c11d475429d568f11d33b0f80e234b1",
+  "size": 49168,
+  "year": "2025"
+ },
+ {
+  "id": "dashy-no-witch",
+  "title": "Dashy No Witch",
+  "dev": "voxel",
+  "sys": "gb",
+  "tags": [],
+  "desc": "",
+  "license": "0BSD",
+  "repo": "",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/dashy-no-witch/DashyHalloween2019.gb",
+  "file": "Dashy No Witch.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/dashy-no-witch/bgb00002.bmp",
+   "https://hh3.gbdev.io/static/database-gb/entries/dashy-no-witch/bgb00003.bmp",
+   "https://hh3.gbdev.io/static/database-gb/entries/dashy-no-witch/bgb00004.bmp"
+  ],
+  "sha": "102e04c6559afec6d007c1ded5c32c14492a1fa680b86384e3fb8100e189bdf1",
+  "size": 65536,
+  "year": ""
+ },
+ {
+  "id": "deep-scan",
+  "title": "Deep Scan for GBC",
+  "dev": "TeamKNOx",
+  "sys": "gb",
+  "tags": [],
+  "desc": "",
+  "license": "MIT",
+  "repo": "https://gitlab.com/teamknox/gbcdeepscan",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/deep-scan/dscan.gb",
+  "file": "Deep Scan for GBC.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/deep-scan/dscan-0.png"
+  ],
+  "sha": "eda9b4caa0bddf091f4ea78254abbea7c3dcd384fb472752221620cd09f56d6a",
+  "size": 32768,
+  "year": ""
+ },
+ {
+  "id": "domination",
+  "title": "Domination",
+  "dev": "Graham Coulby (IonicLimb)",
+  "sys": "gb",
+  "tags": [
+   "Puzzle"
+  ],
+  "desc": "A player-vs-ai puzzle card game",
+  "license": "MIT",
+  "repo": "https://github.com/gcoulby/Domination",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/domination/domination.gb",
+  "file": "Domination.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/domination/domination-screenshot-1.bmp",
+   "https://hh3.gbdev.io/static/database-gb/entries/domination/domination-screenshot-2.bmp",
+   "https://hh3.gbdev.io/static/database-gb/entries/domination/domination-screenshot-3.bmp"
+  ],
+  "sha": "3e87c6be7de03ecb97690a5dbcffac312344807eaae31ceaec71df9d24c0c133",
+  "size": 65536,
+  "year": "2021"
+ },
+ {
+  "id": "dorotea",
+  "title": "Dorotea",
+  "dev": "Pasquale 'Pasqui industry' Pignataro",
+  "sys": "gb",
+  "tags": [
+   "Adventure"
+  ],
+  "desc": "Dorotea is a researcher specializing in the history of her hometown of Conversano, a real city near Bari, in italy. An important event is just a few days away. Her job involves cataloging and archiving books and artifacts dating back to the 1600s, stored in a room that hasn't been opened for decades. But the past never stops watching her...",
+  "license": "CC-BY-NC-ND-4.0",
+  "repo": "",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/dorotea/pasquiindustry_dorotea_en_v_1_1_0.gb",
+  "file": "Dorotea.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/dorotea/pasquiindustry_dorotea_screenshot_2.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/dorotea/pasquiindustry_dorotea_screenshot_3.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/dorotea/pasquiindustry_dorotea_screenshot_4.png"
+  ],
+  "sha": "d5da803ac2c0f79417e0a9dcebf92621d33f91cbb52500b5cfe7b895bfbe7073",
+  "size": 524288,
+  "year": "2025"
+ },
+ {
+  "id": "escape-obliterizer-dx",
+  "title": "Escape Obliterizer Deluxe",
+  "dev": "João Godinho",
+  "sys": "gb",
+  "tags": [],
+  "desc": "",
+  "license": "GPL-3.0",
+  "repo": "https://github.com/jcnmsg/escape-obliterizer-gbc",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/escape-obliterizer-dx/ESCAPE_OBLITERIZER_DX.gb",
+  "file": "Escape Obliterizer Deluxe.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/escape-obliterizer-dx/ESCAPE_OBLITERIZER_DX.png"
+  ],
+  "sha": "7784d2e829ece4c6da154701051c1881f49c9c069667f7b6a65e666849750e81",
+  "size": 32768,
+  "year": "2020"
+ },
+ {
+  "id": "europa-rescue",
+  "title": "Europa rescue!",
+  "dev": "godai / Gniazdo Światów",
+  "sys": "gbc",
+  "tags": [
+   "Adventure",
+   "Puzzle"
+  ],
+  "desc": "Repair a defunct space station. Single-handedly.",
+  "license": "CC-BY-SA 4.0",
+  "repo": "https://github.com/godai78/europa",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/europa-rescue/Europa%20Rescue.gbc",
+  "file": "Europa rescue!.gbc",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/europa-rescue/spaceship.jpg",
+   "https://hh3.gbdev.io/static/database-gb/entries/europa-rescue/panels.jpg"
+  ],
+  "sha": "96ed044ab6bb97683bd4369a749e8f07679feb1b02decb92f14e9b79afc6b82c",
+  "size": 1048576,
+  "year": ""
+ },
+ {
+  "id": "flooder",
+  "title": "Flooder",
+  "dev": "Oliver Balfour",
+  "sys": "gb",
+  "tags": [
+   "Puzzle"
+  ],
+  "desc": "Can you flood the entire screen with a single color in less than 25 moves? Test your wits with this fun puzzle game.",
+  "license": "MIT",
+  "repo": "https://github.com/Obalfour/Flooder",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/flooder/flooder.gb",
+  "file": "Flooder.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/flooder/1.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/flooder/2.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/flooder/3.png"
+  ],
+  "sha": "fc5b3c68dc9a8685eabe3dc69f937a0e703a236821b3d710bc60c797a85957e4",
+  "size": 32768,
+  "year": ""
+ },
+ {
+  "id": "origamiscienceguy_galactic-quest",
+  "title": "Galactic Quest",
+  "dev": "origamiscienceguy",
+  "sys": "gba",
+  "tags": [
+   "Turn-based Strategy",
+   "Retro",
+   "Strategy",
+   "event:gbajam24"
+  ],
+  "desc": "",
+  "license": "GPL-3.0-only",
+  "repo": "https://github.com/origamiscienceguy/Galactic_Quest",
+  "url": "https://hh3.gbdev.io/static/database-gba/entries/origamiscienceguy_galactic-quest/files/Galactic_Quest_jam.gba",
+  "file": "Galactic Quest.gba",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gba/entries/origamiscienceguy_galactic-quest/cover.png",
+   "https://hh3.gbdev.io/static/database-gba/entries/origamiscienceguy_galactic-quest/screenshots/mVM6nJ.png",
+   "https://hh3.gbdev.io/static/database-gba/entries/origamiscienceguy_galactic-quest/screenshots/t2BNl4p5.png"
+  ],
+  "sha": "fc998703b8abd960e718c76facab75ed89fa4e7eb3ff8fad6ebf9ea23475770a",
+  "size": 2687076,
+  "year": ""
+ },
+ {
+  "id": "game_boy_of_life",
+  "title": "Game (Boy) of Life",
+  "dev": "StudioGuma",
+  "sys": "gb",
+  "tags": [],
+  "desc": "Port of Conway's Game of Life",
+  "license": "GPL-3.0-or-later",
+  "repo": "https://github.com/StudioGuma/game_boy_of_life",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/game_boy_of_life/life.gb",
+  "file": "Game (Boy) of Life.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/game_boy_of_life/cover_image.png"
+  ],
+  "sha": "d491f5d18f0fad55e660277210d1a07a7b52b65c480927e5c78f2f70d824895a",
+  "size": 32768,
+  "year": "2024"
+ },
+ {
+  "id": "gb-wordyl",
+  "title": "GB-Wordyl",
+  "dev": "bbbbbr",
+  "sys": "gb",
+  "tags": [
+   "Puzzle"
+  ],
+  "desc": "",
+  "license": "GPL-3.0",
+  "repo": "https://github.com/bbbbbr/gb-wordle",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/gb-wordyl/GBWORDYL_0.85_en.gb",
+  "file": "GB-Wordyl.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/gb-wordyl/1.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/gb-wordyl/2.png"
+  ],
+  "sha": "acc12e3e920e0c432606846da60a5ca9bba21f8012304e8de4a26f88273d14de",
+  "size": 32768,
+  "year": ""
+ },
+ {
+  "id": "breadmakesyoufull_gbadev-containers",
+  "title": "GBADEV Containers",
+  "dev": "BreadMakesYouFull",
+  "sys": "gba",
+  "tags": [
+   "demo",
+   "Educational",
+   "Butano",
+   "event:gbajam24"
+  ],
+  "desc": "",
+  "license": "Zlib",
+  "repo": "https://github.com/BreadMakesYouFull/gbadev-containers",
+  "url": "https://hh3.gbdev.io/static/database-gba/entries/breadmakesyoufull_gbadev-containers/files/gbadev-containers_jam.gba",
+  "file": "GBADEV Containers.gba",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gba/entries/breadmakesyoufull_gbadev-containers/cover.png",
+   "https://hh3.gbdev.io/static/database-gba/entries/breadmakesyoufull_gbadev-containers/screenshots/fq5C4v.jpg",
+   "https://hh3.gbdev.io/static/database-gba/entries/breadmakesyoufull_gbadev-containers/screenshots/r1Xhmu.png"
+  ],
+  "sha": "d33fcfe3cdf70316550e7b29a4caa16c2104c6fd8fa6ecc31752a702210b7438",
+  "size": 2593252,
+  "year": ""
+ },
+ {
+  "id": "gbhack",
+  "title": "GBHack",
+  "dev": "statico",
+  "sys": "gbc",
+  "tags": [
+   "RPG"
+  ],
+  "desc": "A roguelike dungeon crawler for the Game Boy Color inspired by NetHack. Descend 15 procedurally generated dungeon levels through permadeath, unidentified items, hunger, pets, shops, and traps to retrieve the Amulet of Yendor. Runs on original GBC hardware. Written in C with GBDK and generated with Claude Code.",
+  "license": "MIT",
+  "repo": "https://github.com/statico/gbhack",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/gbhack/gbhack.gbc",
+  "file": "GBHack.gbc",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/gbhack/cover.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/gbhack/screenshot-1.png"
+  ],
+  "sha": "f93a27e8b6272771bbba96105a2754f27ffc3f8317d71c063bdbd60dd0d74527",
+  "size": 262144,
+  "year": "2026"
+ },
+ {
+  "id": "geometrix",
+  "title": "Geometrix",
+  "dev": "AntonioND",
+  "sys": "gbc",
+  "tags": [
+   "Puzzle"
+  ],
+  "desc": "",
+  "license": "GPL-3.0-or-later",
+  "repo": "https://github.com/AntonioND/geometrix",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/geometrix/geometrix.gbc",
+  "file": "Geometrix.gbc",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/geometrix/screenshot01.bmp",
+   "https://hh3.gbdev.io/static/database-gb/entries/geometrix/screenshot02.bmp"
+  ],
+  "sha": "f13575af6bf87003c3eef8c2cab67a49ca6b02aa23ff6a31a38beb96d6eb1795",
+  "size": 32768,
+  "year": "2016"
+ },
+ {
+  "id": "grimlight",
+  "title": "GRIMLIGHT: The Hollow Bell",
+  "dev": "retroromrunner",
+  "sys": "gba",
+  "tags": [
+   "Puzzle",
+   "Horror",
+   "Atmospheric",
+   "Dark"
+  ],
+  "desc": "A turn-based gothic puzzle game for the Game Boy Advance. On Halloween night, the Hollow Bell of Grimlight Manor tolls for the dead - and something has stolen the manor's soul relics. You are the last lantern-keeper: cross 30 rooms in six chapters, from the manor, crypt, and belfry down to the Deep Bell, the Ember Deep, and the Molten Choir, recover every relic, and lay the haunting to rest. Every step you take, the haunting takes one too. Your lantern is your shield and your life: wraiths drift toward you through the dark but cannot enter the light, and your oil burns down with every step. Push braziers and bone slabs, time the skeletons' patrols, freeze the gloomweavers in bright light, slip the Wardens' killing gaze, cross rivers of blood, lava, and acid - each with its own rule - and ring bell portals across the room. Every room's intro shows a passcode, so you can return to it direc",
+  "license": "MIT",
+  "repo": "https://github.com/retroromrunner/grimlight",
+  "url": "https://hh3.gbdev.io/static/database-gba/entries/grimlight/grimlight-v14.gba",
+  "file": "GRIMLIGHT The Hollow Bell.gba",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gba/entries/grimlight/title.png",
+   "https://hh3.gbdev.io/static/database-gba/entries/grimlight/gameplay-manor.png",
+   "https://hh3.gbdev.io/static/database-gba/entries/grimlight/gameplay-belfry.png"
+  ],
+  "sha": "440759f57cde56652713421c1d537c9742363981fe5a3190960962a46f6f8132",
+  "size": 51716,
+  "year": "2026"
+ },
+ {
+  "id": "grub-glide",
+  "title": "Grub Glide",
+  "dev": "Ethan Hazel",
+  "sys": "gb",
+  "tags": [
+   "Action"
+  ],
+  "desc": "",
+  "license": "Zlib",
+  "repo": "https://github.com/Exetric/GrubGlide",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/grub-glide/GrubGlide.gb",
+  "file": "Grub Glide.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/grub-glide/1.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/grub-glide/2.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/grub-glide/3.png"
+  ],
+  "sha": "7cb3d8ae5dd5d042436982f0e78a5daab4d99620eb50adb260cab9b37221b9c0",
+  "size": 65536,
+  "year": ""
+ },
+ {
+  "id": "jp",
+  "title": "JP",
+  "dev": "Graham Coulby (IonicLimb)",
+  "sys": "gb",
+  "tags": [
+   "Platform"
+  ],
+  "desc": "A casual jumping platform game",
+  "license": "MIT",
+  "repo": "https://github.com/gcoulby/JP",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/jp/jp.gb",
+  "file": "JP.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/jp/jp-screenshot-1.bmp",
+   "https://hh3.gbdev.io/static/database-gb/entries/jp/jp-screenshot-2.bmp",
+   "https://hh3.gbdev.io/static/database-gb/entries/jp/jp-screenshot-3.bmp"
+  ],
+  "sha": "417fa2e7287fb26f27bc90f51e36c3edb7f5a6745654af870b2cb6fa587bdc8a",
+  "size": 65536,
+  "year": "2021"
+ },
+ {
+  "id": "labirinth",
+  "title": "Labirinth",
+  "dev": "godai / Gniazdo Światów",
+  "sys": "gbc",
+  "tags": [
+   "Adventure",
+   "RPG"
+  ],
+  "desc": "Lost in a strange world, proceed by helping the poeple you meet on your way",
+  "license": "CC-BY-SA 4.0",
+  "repo": "https://github.com/godai78/labirinth",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/labirinth/Labirinth.gbc",
+  "file": "Labirinth.gbc",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/labirinth/potatoes.jpg",
+   "https://hh3.gbdev.io/static/database-gb/entries/labirinth/town.jpg"
+  ],
+  "sha": "b0a2efc53c9d1770e75cbdbb410e96fdf2bc6ea049249ea269bc1da0f4d92f8a",
+  "size": 524288,
+  "year": ""
+ },
+ {
+  "id": "libbet",
+  "title": "Libbet and the Magic Floor",
+  "dev": "Damian Yerrick",
+  "sys": "gb",
+  "tags": [
+   "Puzzle"
+  ],
+  "desc": "",
+  "license": "Zlib",
+  "repo": "https://github.com/pinobatch/libbet",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/libbet/libbet.gb",
+  "file": "Libbet and the Magic Floor.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/libbet/libbet6x4.png"
+  ],
+  "sha": "079d161bf2bff4f3baec01339b4f6f02ff6f966c69456885a165b97aac11fa12",
+  "size": 32768,
+  "year": "2018"
+ },
+ {
+  "id": "madpews-battlegrounds",
+  "title": "madpews battlegrounds",
+  "dev": "madpew",
+  "sys": "gb",
+  "tags": [],
+  "desc": "A short game about cats throwing rocks in a backyard.",
+  "license": "Unlicense",
+  "repo": "https://github.com/madpew/hello-asm",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/madpews-battlegrounds/battlegrounds.gb",
+  "file": "madpews battlegrounds.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/madpews-battlegrounds/title.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/madpews-battlegrounds/game.png"
+  ],
+  "sha": "6aa0bfb4223def21034226ce61550ed1efb64da72a2b41a2f7d702a902ece4f3",
+  "size": 32768,
+  "year": "2020"
+ },
+ {
+  "id": "maxpirate",
+  "title": "Max Pirate",
+  "dev": "Lemmy Hawkins",
+  "sys": "gb",
+  "tags": [
+   "Action"
+  ],
+  "desc": "A small action game. Smash zombies with your anchor and your cannon Bessie. Made with GBDK-2020.",
+  "license": "MIT",
+  "repo": "https://github.com/MWehrstedt/MaxPirate",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/maxpirate/maxpirate.gb",
+  "file": "Max Pirate.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/maxpirate/cover.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/maxpirate/screen1.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/maxpirate/screen2.png"
+  ],
+  "sha": "ade748a976cc87d382cf538daf441a3545c324c81d5fcda1f89ec0511b227d7a",
+  "size": 32768,
+  "year": "2024"
+ },
+ {
+  "id": "maxpirateeb",
+  "title": "Max Pirate Extra Boom",
+  "dev": "Lemmy Hawkins",
+  "sys": "gb",
+  "tags": [
+   "Action"
+  ],
+  "desc": "Updated re-release for the original game. Smash zombies with your anchor and your cannon Bessie. Made with GBDK-2020.",
+  "license": "MIT",
+  "repo": "https://github.com/MWehrstedt/MaxPirateExtra",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/maxpirateeb/maxpirateeb.gb",
+  "file": "Max Pirate Extra Boom.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/maxpirateeb/cover.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/maxpirateeb/crows-extra-1.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/maxpirateeb/crows-extra-2.png"
+  ],
+  "sha": "11320e82aea34d56c3b8b5cabd3c15122ff0bbb281ec397d39b3f80a0bda688c",
+  "size": 65536,
+  "year": "2025"
+ },
+ {
+  "id": "meteorain-gba-jam-2021",
+  "title": "MeteoRain (GBA Jam 2021)",
+  "dev": "Dr. Ludos",
+  "sys": "gba",
+  "tags": [
+   "Action",
+   "gbajam21"
+  ],
+  "desc": "",
+  "license": "MIT",
+  "repo": "https://github.com/drludos/meteorain-gba",
+  "url": "https://hh3.gbdev.io/static/database-gba/entries/meteorain-gba-jam-2021/MeteoRain.gba",
+  "file": "MeteoRain (GBA Jam 2021).gba",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gba/entries/meteorain-gba-jam-2021/cover.gif",
+   "https://hh3.gbdev.io/static/database-gba/entries/meteorain-gba-jam-2021/cNaRyT.png",
+   "https://hh3.gbdev.io/static/database-gba/entries/meteorain-gba-jam-2021/m9CL2Bv.png"
+  ],
+  "sha": "ce45d4624c385bf2aa4545aee8613cfff5f4b1f3879a0c704dfc5e349f64798d",
+  "size": 1710503,
+  "year": ""
+ },
+ {
+  "id": "minicraft-gba",
+  "title": "Minicraft for GBA",
+  "dev": "Vulcalien",
+  "sys": "gba",
+  "tags": [],
+  "desc": "",
+  "license": "GPL-3.0-or-later",
+  "repo": "https://github.com/Vulcalien/minicraft-gba",
+  "url": "https://hh3.gbdev.io/static/database-gba/entries/minicraft-gba/minicraft.gba",
+  "file": "Minicraft for GBA.gba",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gba/entries/minicraft-gba/cover.png",
+   "https://hh3.gbdev.io/static/database-gba/entries/minicraft-gba/1.png",
+   "https://hh3.gbdev.io/static/database-gba/entries/minicraft-gba/2.png"
+  ],
+  "sha": "d0a62b6457b0d6fab383c417dca7ce9bcb9e239ced4c047e5fcbd1e010844caf",
+  "size": 131072,
+  "year": "2022"
+ },
+ {
+  "id": "gunpey",
+  "title": "Namihey",
+  "dev": "TeamKNOx",
+  "sys": "gb",
+  "tags": [],
+  "desc": "",
+  "license": "MIT",
+  "repo": "https://gitlab.com/teamknox/gbcnamihey",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/gunpey/namihey.gb",
+  "file": "Namihey.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/gunpey/namihey-0.png"
+  ],
+  "sha": "d63f596767594c20bd276d5422b80f95304d35ede11271e0d54d8d968d6fbcfc",
+  "size": 65536,
+  "year": ""
+ },
+ {
+  "id": "novathesquirrel",
+  "title": "Nova the Squirrel",
+  "dev": "Nova Squirrel",
+  "sys": "nes",
+  "tags": [],
+  "desc": "",
+  "license": "GPL-3.0-or-later",
+  "repo": "https://github.com/NovaSquirrel/NovaTheSquirrel",
+  "url": "https://hh3.gbdev.io/static/database-nes/entries/novathesquirrel/nova.nes",
+  "file": "Nova the Squirrel.nes",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-nes/entries/novathesquirrel/1.png",
+   "https://hh3.gbdev.io/static/database-nes/entries/novathesquirrel/2.png",
+   "https://hh3.gbdev.io/static/database-nes/entries/novathesquirrel/1.gif"
+  ],
+  "sha": "e4780e90b9d1587489bfb797d2ca395be21371ea9262fa9f87f99324ec6960ab",
+  "size": 262160,
+  "year": "2019"
+ },
+ {
+  "id": "gbccardgame",
+  "title": "Pelmanism",
+  "dev": "TeamKNOx",
+  "sys": "gb",
+  "tags": [],
+  "desc": "",
+  "license": "MIT",
+  "repo": "https://gitlab.com/teamknox/gbccardgame",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/gbccardgame/pelmanism.gb",
+  "file": "Pelmanism.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/gbccardgame/pelmanism-0.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/gbccardgame/pelmanism-1.png"
+  ],
+  "sha": "3dcfc0c06543f3006a2d8344661c9da94b5266c34a4e310d8f42b8f17ded6a0a",
+  "size": 32768,
+  "year": ""
+ },
+ {
+  "id": "zone-booth_pizza-palace",
+  "title": "Pizza Palace",
+  "dev": "Zone Booth",
+  "sys": "gb",
+  "tags": [
+   "Short"
+  ],
+  "desc": "",
+  "license": "GPL-3.0-only",
+  "repo": "https://github.com/kinostl/Pizza-Palace",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/zone-booth_pizza-palace/files/pizza_palace.gb",
+  "file": "Pizza Palace.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/zone-booth_pizza-palace/cover.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/zone-booth_pizza-palace/screenshots/RVN4NR.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/zone-booth_pizza-palace/screenshots/x215uu.png"
+  ],
+  "sha": "40ae5e447079216af2a95ff446039aa3b65d42edaffee9e113305d1a4bf5ed33",
+  "size": 262144,
+  "year": ""
+ },
+ {
+  "id": "plantboy",
+  "title": "PlantBoy",
+  "dev": "exezin",
+  "sys": "gb",
+  "tags": [
+   "Action"
+  ],
+  "desc": "",
+  "license": "MIT",
+  "repo": "https://github.com/exezin/PlantBoy",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/plantboy/PlantBoy.gb",
+  "file": "PlantBoy.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/plantboy/screenshot01.bmp"
+  ],
+  "sha": "4b62569dfa8eda20912166b66306ff71885282916e78d760e2a7e3ec4ab3aa01",
+  "size": 16384,
+  "year": "2015"
+ },
+ {
+  "id": "plutos-corner",
+  "title": "Pluto's Corner",
+  "dev": "bbbbbr",
+  "sys": "gb",
+  "tags": [
+   "Platform",
+   "Adventure"
+  ],
+  "desc": "A home-brew 2D platformer about Lil' Matchy's adventures. Built for the Game Boy (DMG) and will run on original hardware. Lil' Matchy the cat hears that the Cat King of the block, Pluto, is on the prowl. Matchy's got a lot to do! Help her complete the day's checklist, including a showdown with Pluto. Can she make it to the end and get a good nap?",
+  "license": "CC-BY-NC-SA",
+  "repo": "https://github.com/bbbbbr/plutoscorner",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/plutos-corner/PLUTOS_CORNER.gb",
+  "file": "Pluto's Corner.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/plutos-corner/pluto_001.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/plutos-corner/pluto_002.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/plutos-corner/pluto_003.png"
+  ],
+  "sha": "1647c713b49641a69d719238dde2e7015699389adefbd1f4b340bc0b6cd41d68",
+  "size": 65536,
+  "year": "2019"
+ },
+ {
+  "id": "pocket-dragster",
+  "title": "Pocket Dragster",
+  "dev": "Jaensche",
+  "sys": "gb",
+  "tags": [
+   "racing",
+   "arcade",
+   "simulation",
+   "sports",
+   "open-source"
+  ],
+  "desc": "A quarter-mile drag race for the original Game Boy, inspired by the LED handheld racing games of the early 1980s. You pick one of four car classes (Stock, Pro Mod, Funny and Top Fuel), start the engine, wait for the starting lights and launch on green. You then shift through four gears using the tachometer and the engine sound: shifting too early loses time, going past the red line blows the engine, and too much throttle in a low gear spins the tyres. Each run ends with the elapsed time, reaction time and trap speed, and the best time for each class is kept until the game is turned off.\nControls: A is the throttle. Up puts the clutch in and shifts up (hold it to keep the clutch in, release it to let the clutch out), and Down shifts down. Left, Right or Select change the car class on the selection screen, B goes back, and Start aborts the race. To launch, hold Up to engage first gear and ",
+  "license": "GPL-3.0-only",
+  "repo": "https://github.com/Jaensche/PocketDragster",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/pocket-dragster/PocketDragster.gb",
+  "file": "Pocket Dragster.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/pocket-dragster/title.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/pocket-dragster/new-best.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/pocket-dragster/blown.png"
+  ],
+  "sha": "94d39dfb37aa46c4d7d2523d0d518b0a9d2acbc1bc2d7c5fe73f990566896ff4",
+  "size": 32768,
+  "year": "2026"
+ },
+ {
+  "id": "postbot",
+  "title": "PostBot",
+  "dev": "Tobias Rojahn",
+  "sys": "gb",
+  "tags": [
+   "Puzzle"
+  ],
+  "desc": "",
+  "license": "MIT",
+  "repo": "https://github.com/MasterIV/PostBot",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/postbot/PostBot.gb",
+  "file": "PostBot.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/postbot/screenshot1.bmp",
+   "https://hh3.gbdev.io/static/database-gb/entries/postbot/screenshot2.bmp",
+   "https://hh3.gbdev.io/static/database-gb/entries/postbot/screenshot3.bmp"
+  ],
+  "sha": "65824d3d7df8003f19923b38055a0660c20542cc363894091da661d9d49d13ad",
+  "size": 65536,
+  "year": ""
+ },
+ {
+  "id": "renegade-rush",
+  "title": "Renegade Rush",
+  "dev": "quinnp",
+  "sys": "gb",
+  "tags": [
+   "gbcompo21",
+   "gbcompo21-shortlist"
+  ],
+  "desc": "",
+  "license": "MIT",
+  "repo": "https://github.com/QuinnPainter/Renegade-Rush",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/renegade-rush/RenegadeRush.gb",
+  "file": "Renegade Rush.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/renegade-rush/1.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/renegade-rush/nnLM3%2B.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/renegade-rush/o6puoY.png"
+  ],
+  "sha": "0511a3de1bb59a5bd8bcf4e1463df7ea03a2aae66f30542b85ee51aa25f527a6",
+  "size": 65536,
+  "year": "2021"
+ },
+ {
+  "id": "rex-run-v1-0",
+  "title": "Rex Run",
+  "dev": "el_seyf",
+  "sys": "gb",
+  "tags": [],
+  "desc": "",
+  "license": "GPL-3.0",
+  "repo": "https://github.com/elseyf/rex-run-gb",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/rex-run-v1-0/rex-run-v1.0.gb",
+  "file": "Rex Run.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/rex-run-v1-0/rex-run-v1.0.png"
+  ],
+  "sha": "9e074f66648f709528e4fc908dd979d098d74ab54cb24d09a75fa69d674eccaf",
+  "size": 32768,
+  "year": "2019"
+ },
+ {
+  "id": "rex-runner-gb",
+  "title": "Rex Runner GB",
+  "dev": "The Void",
+  "sys": "gb",
+  "tags": [
+   "Platform"
+  ],
+  "desc": "A clone of Google Chrome's popular game built for the Game Boy",
+  "license": "MIT",
+  "repo": "https://github.com/etdv-thevoid/rex-runner-gb",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/rex-runner-gb/rex-runner.gb",
+  "file": "Rex Runner GB.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/rex-runner-gb/screenshot_00.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/rex-runner-gb/screenshot_01.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/rex-runner-gb/screenshot_02.png"
+  ],
+  "sha": "91bd12159d30e86cf4eb0312f28ff1c394e701085d6a8ca641ed92b2bcc8429c",
+  "size": 32768,
+  "year": "2024"
+ },
+ {
+  "id": "rhde",
+  "title": "RHDE: Furniture Fight",
+  "dev": "Damian Yerrick",
+  "sys": "nes",
+  "tags": [
+   "Strategy"
+  ],
+  "desc": "",
+  "license": "FSFAP",
+  "repo": "https://github.com/pinobatch/rhde-nes",
+  "url": "https://hh3.gbdev.io/static/database-nes/entries/rhde/rhde.nes",
+  "file": "RHDE Furniture Fight.nes",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-nes/entries/rhde/rhde-title.png",
+   "https://hh3.gbdev.io/static/database-nes/entries/rhde/rhde-help.png",
+   "https://hh3.gbdev.io/static/database-nes/entries/rhde/rhde-raceselect.png"
+  ],
+  "sha": "b2c4748a5b3651e393572046daf126213653b58b55472cdfdf4b863834dd0241",
+  "size": 32784,
+  "year": "2014"
+ },
+ {
+  "id": "scorching-light",
+  "title": "Scorching Light",
+  "dev": "Pasquale 'Pasqui industry' Pignataro",
+  "sys": "gb",
+  "tags": [
+   "Adventure"
+  ],
+  "desc": "Scorching Light is a horror-action-platformer Game Boy game with puzzle elements. You play as an individual in a mission to find the light world. Unfortunately, their dreams and hopes will became soon a nightmare.",
+  "license": "CC-BY-NC-ND-4.0",
+  "repo": "",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/scorching-light/pasquiindustry_scorchinglight_en_v1_0_1.gb",
+  "file": "Scorching Light.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/scorching-light/pasquiindustry_scorchinglight_screenshot_0.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/scorching-light/pasquiindustry_scorchinglight_screenshot_1.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/scorching-light/pasquiindustry_scorchinglight_screenshot_2.png"
+  ],
+  "sha": "52c3669a986b7d720480799a18d9ba717af95ecc7d6ce6650c72a31d3e52d261",
+  "size": 262144,
+  "year": "2026"
+ },
+ {
+  "id": "shock-lobster",
+  "title": "Shock Lobster",
+  "dev": "tbsp",
+  "sys": "gb",
+  "tags": [
+   "gbcompo21",
+   "gbcompo21-shortlist"
+  ],
+  "desc": "",
+  "license": "ZLib",
+  "repo": "https://github.com/tbsp/shock-lobster",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/shock-lobster/shocklobster.gb",
+  "file": "Shock Lobster.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/shock-lobster/sh.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/shock-lobster/Ubg%2B0m.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/shock-lobster/k5Mb8Z.png"
+  ],
+  "sha": "f14efd0340903b1b00d7e8b4b39687d4bc33355ac7742267ccfddfe92f54a611",
+  "size": 32768,
+  "year": ""
+ },
+ {
+  "id": "skyland",
+  "title": "Skyland",
+  "dev": "evanbowman",
+  "sys": "gba",
+  "tags": [
+   "RPG",
+   "Adventure",
+   "gbajam21"
+  ],
+  "desc": "",
+  "license": "MPL-2.0",
+  "repo": "https://github.com/evanbowman/skyland",
+  "url": "https://hh3.gbdev.io/static/database-gba/entries/skyland/Skyland.gba",
+  "file": "Skyland.gba",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gba/entries/skyland/windmill.gif",
+   "https://hh3.gbdev.io/static/database-gba/entries/skyland/timeline_targetting.png",
+   "https://hh3.gbdev.io/static/database-gba/entries/skyland/screenshot-1.png"
+  ],
+  "sha": "1446735f17c00d4a2d369160e7716a0c66ea9ea292f89fdf998783682a044044",
+  "size": 24693968,
+  "year": ""
+ },
+ {
+  "id": "snake",
+  "title": "Snake",
+  "dev": "Yvar de Goffau",
+  "sys": "gb",
+  "tags": [],
+  "desc": "",
+  "license": "WTFPL-2.0",
+  "repo": "https://github.com/Yvar-deGoffau/GBSnake",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/snake/snake.gb",
+  "file": "Snake.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/snake/screenshot.png"
+  ],
+  "sha": "eda9a5a9455ed13e496abca8fff765122c0f79b624fab736b407fd68c29adf7e",
+  "size": 32768,
+  "year": ""
+ },
+ {
+  "id": "solar-guard",
+  "title": "Solar Guard",
+  "dev": "Deft Spade",
+  "sys": "gba",
+  "tags": [
+   "Shooter",
+   "Action",
+   "gbajam21"
+  ],
+  "desc": "A homebrew Game Boy Advance game made for GBA Jam 2021.",
+  "license": "GPL-3.0-only",
+  "repo": "https://github.com/Deft-Spade/Solar-Guard",
+  "url": "https://hh3.gbdev.io/static/database-gba/entries/solar-guard/Solar_Guard_GBA_JAM_2021.gba",
+  "file": "Solar Guard.gba",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gba/entries/solar-guard/cover.png",
+   "https://hh3.gbdev.io/static/database-gba/entries/solar-guard/cVkpdp.png",
+   "https://hh3.gbdev.io/static/database-gba/entries/solar-guard/xxBs3H.png"
+  ],
+  "sha": "cfd07990e0fa05611fb36b3230d68cea4b65ae11482e822b5b6f97a32a8b88b0",
+  "size": 4272776,
+  "year": ""
+ },
+ {
+  "id": "squishy-the-turtle",
+  "title": "Squishy the Turtle",
+  "dev": "Cppchriscpp",
+  "sys": "gb",
+  "tags": [],
+  "desc": "",
+  "license": "MIT",
+  "repo": "https://github.com/potatolain/SquishyTheTurtle",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/squishy-the-turtle/squishy-magfest.gb",
+  "file": "Squishy the Turtle.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/squishy-the-turtle/squishy.png"
+  ],
+  "sha": "ac1e2eff95cdcf71ed931bd16c88f080038977b8b9dcde433bc023ee6b86c021",
+  "size": 131072,
+  "year": "2015"
+ },
+ {
+  "id": "superconnard",
+  "title": "Super Connard",
+  "dev": "furrtek",
+  "sys": "gb",
+  "tags": [],
+  "desc": "",
+  "license": "CC-BY-NC-SA-4.0",
+  "repo": "http://furrtek.free.fr/superconnard/source.php",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/superconnard/sc_prod.gb",
+  "file": "Super Connard.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/superconnard/screenshot-1.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/superconnard/screenshot-2.png"
+  ],
+  "sha": "3e81e30535d86b46b5002e9c63bc5ca9b7e6e5e28dbcf3ab81877fd294ef7db8",
+  "size": 32768,
+  "year": ""
+ },
+ {
+  "id": "the-hat-chooses-the-wizard",
+  "title": "The Hat Chooses the Wizard",
+  "dev": "Corwin Kuiper and Gwilym Kuiper",
+  "sys": "gba",
+  "tags": [
+   "Platform"
+  ],
+  "desc": "",
+  "license": "MPL-2.0",
+  "repo": "https://github.com/agbrs/agb/tree/master/examples/the-hat-chooses-the-wizard",
+  "url": "https://hh3.gbdev.io/static/database-gba/entries/the-hat-chooses-the-wizard/the-hat-chooses-the-wizard.gba",
+  "file": "The Hat Chooses the Wizard.gba",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gba/entries/the-hat-chooses-the-wizard/1.png",
+   "https://hh3.gbdev.io/static/database-gba/entries/the-hat-chooses-the-wizard/2.png"
+  ],
+  "sha": "77d180e4d4668256e7af39403d107ff522bdaa0ede27a206772ac05d5b36a066",
+  "size": 2097152,
+  "year": ""
+ },
+ {
+  "id": "the-purple-night",
+  "title": "The purple night",
+  "dev": "Corwin Kuiper and Gwilym Kuiper, with music by Sam Williams",
+  "sys": "gba",
+  "tags": [
+   "Platform"
+  ],
+  "desc": "",
+  "license": "MPL-2.0",
+  "repo": "https://github.com/agbrs/agb/tree/master/examples/the-purple-night",
+  "url": "https://hh3.gbdev.io/static/database-gba/entries/the-purple-night/the-purple-night.gba",
+  "file": "The purple night.gba",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gba/entries/the-purple-night/1.png"
+  ],
+  "sha": "646c2a5d3405c82c7f165bfdff99e3ffd372b02f861017da9ec1f623cdfb3edc",
+  "size": 8388608,
+  "year": ""
+ },
+ {
+  "id": "thwaite",
+  "title": "Thwaite",
+  "dev": "Damian Yerrick",
+  "sys": "nes",
+  "tags": [
+   "Arcade",
+   "Shooter"
+  ],
+  "desc": "",
+  "license": "GPL-3.0-or-later",
+  "repo": "https://github.com/pinobatch/thwaite-nes",
+  "url": "https://hh3.gbdev.io/static/database-nes/entries/thwaite/thwaite128.nes",
+  "file": "Thwaite.nes",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-nes/entries/thwaite/thwaite-title.png",
+   "https://hh3.gbdev.io/static/database-nes/entries/thwaite/thwaite-play.png",
+   "https://hh3.gbdev.io/static/database-nes/entries/thwaite/thwaite-nicejob.png"
+  ],
+  "sha": "80e0918ea17577477c2f1b16beefadf457f207931ffbeae7612d8d230f999843",
+  "size": 24592,
+  "year": "2011"
+ },
+ {
+  "id": "tobutobugirl",
+  "title": "Tobu Tobu Girl",
+  "dev": "Tangram Games",
+  "sys": "gb",
+  "tags": [
+   "Action"
+  ],
+  "desc": "",
+  "license": "MIT",
+  "repo": "https://github.com/SimonLarsen/tobutobugirl",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/tobutobugirl/tobu.gb",
+  "file": "Tobu Tobu Girl.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/tobutobugirl/screenshot1.bmp"
+  ],
+  "sha": "5d3871cae77db2287807e8914fd21f76203e73aa3fec20955489d45cb4571d8f",
+  "size": 262144,
+  "year": "2017"
+ },
+ {
+  "id": "tobutobugirldeluxe",
+  "title": "Tobu Tobu Girl Deluxe",
+  "dev": "Tangram Games",
+  "sys": "gb",
+  "tags": [
+   "Action"
+  ],
+  "desc": "",
+  "license": "MIT",
+  "repo": "https://github.com/SimonLarsen/tobutobugirl-dx",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/tobutobugirldeluxe/tobudx.gb",
+  "file": "Tobu Tobu Girl Deluxe.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/tobutobugirldeluxe/1.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/tobutobugirldeluxe/2.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/tobutobugirldeluxe/3.png"
+  ],
+  "sha": "0a0e8018dbbc8d7f8cd99f05e7cdc7b4cc9e358ecfe9377ebfb2291a84c6e310",
+  "size": 262144,
+  "year": ""
+ },
+ {
+  "id": "tuff",
+  "title": "Tuff",
+  "dev": "BonsaiDen",
+  "sys": "gb",
+  "tags": [
+   "Platform"
+  ],
+  "desc": "",
+  "license": "MIT",
+  "repo": "https://github.com/BonsaiDen/Tuff.gb",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/tuff/game.gb",
+  "file": "Tuff.gb",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/tuff/1.png"
+  ],
+  "sha": "ca28220f7f04460cef5d652a6298989ff00efe92e2a08a67f874bc865d98f7a6",
+  "size": 65536,
+  "year": ""
+ },
+ {
+  "id": "ur4guys",
+  "title": "U R 4 GUYS",
+  "dev": "Wolfman Digital",
+  "sys": "gbc",
+  "tags": [
+   "Arcade",
+   "Action"
+  ],
+  "desc": "You are four guys, but you only have two buttons. An action/arcade game about frantic multitasking. You play as four characters simultaneously. Master the unique controls, climb the leaderboard, and clear the game to unlock a secret.",
+  "license": "CC-BY-NC-4.0",
+  "repo": "",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/ur4guys/ur4guys.gbc",
+  "file": "U R 4 GUYS.gbc",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/ur4guys/1.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/ur4guys/2.png",
+   "https://hh3.gbdev.io/static/database-gb/entries/ur4guys/3.png"
+  ],
+  "sha": "d13633dc4e32875dd0fe2b23cbdb6045d3b58732f04eb128db74819701c1a22e",
+  "size": 262144,
+  "year": "2026"
+ },
+ {
+  "id": "ucity",
+  "title": "uCity",
+  "dev": "AntonioND",
+  "sys": "gbc",
+  "tags": [
+   "RPG",
+   "Adventure"
+  ],
+  "desc": "",
+  "license": "GPL-3.0-or-later",
+  "repo": "https://github.com/AntonioND/ucity",
+  "url": "https://hh3.gbdev.io/static/database-gb/entries/ucity/ucity.gbc",
+  "file": "uCity.gbc",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gb/entries/ucity/screenshot1.png"
+  ],
+  "sha": "0d608db175dd8ba22780be5df5fc17bf135876f6964f58ee141e4f8d81c62947",
+  "size": 131072,
+  "year": ""
+ },
+ {
+  "id": "ucity-advance",
+  "title": "uCity Advance",
+  "dev": "AntonioND",
+  "sys": "gba",
+  "tags": [
+   "RPG",
+   "Adventure",
+   "gbajam21"
+  ],
+  "desc": "",
+  "license": "GPL-3.0-or-later",
+  "repo": "https://github.com/AntonioND/ucity-advance",
+  "url": "https://hh3.gbdev.io/static/database-gba/entries/ucity-advance/ucity-advance-v1.0.1.gba",
+  "file": "uCity Advance.gba",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-gba/entries/ucity-advance/screenshot-0.png",
+   "https://hh3.gbdev.io/static/database-gba/entries/ucity-advance/screenshot-1.png",
+   "https://hh3.gbdev.io/static/database-gba/entries/ucity-advance/screenshot-2.png"
+  ],
+  "sha": "c94413b46c45af5d4ba050f69a53db0df7a4bd5f58b13e347f64f8eed03cff7a",
+  "size": 1925124,
+  "year": ""
+ },
+ {
+  "id": "zap-ruder",
+  "title": "Zap Ruder",
+  "dev": "Damian Yerrick",
+  "sys": "nes",
+  "tags": [
+   "Arcade"
+  ],
+  "desc": "",
+  "license": "Zlib",
+  "repo": "https://github.com/pinobatch/zap-ruder",
+  "url": "https://hh3.gbdev.io/static/database-nes/entries/zap-ruder/ruder.nes",
+  "file": "Zap Ruder.nes",
+  "shots": [
+   "https://hh3.gbdev.io/static/database-nes/entries/zap-ruder/ruder-title.png",
+   "https://hh3.gbdev.io/static/database-nes/entries/zap-ruder/ruder-yonoff.png",
+   "https://hh3.gbdev.io/static/database-nes/entries/zap-ruder/ruder-axe.png"
+  ],
+  "sha": "dc007ccbeeb8aebe19e8ec08091c0a1140a22254804d7443dc82f3b955934d8b",
+  "size": 24592,
+  "year": "2011"
+ }
+]

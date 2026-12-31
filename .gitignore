@@ -1,0 +1,28 @@
+# Geheimnisse: nie hochladen
+*.jks
+*.keystore
+*.pass
+*.key
+*.pem
+switch_address.txt
+local.properties
+# Erzeugtes und Heruntergeladenes
+/Build/
+/Tools/
+/Downloads/
+build/
+.gradle/
+.kotlin/
+__pycache__/
+Source/Launcher/src/main/assets/remote/DMC-Remote.apk
+/SD-Karte/Dateien/
+/SD-Karte/Downloads/
+/SD-Karte/Pakete/
+/SD-Karte/RCM-Payload/
+/SD-Karte/SD-Karte-Inhalt/
+/SD-Karte/platform-tools/
+# Spiele und BIOS
+/ROMs/
+/BIOS/
+*.apk
+*.img

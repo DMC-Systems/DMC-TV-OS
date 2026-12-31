@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Klartext ist noetig, weil der Fernseher im Heimnetz kein gueltiges Zertifikat haben kann. Geladen wird nur die eingetragene lokale Adresse. -->
+    <application android:allowBackup="false" android:icon="@mipmap/ic_launcher" android:label="DMC Remote" android:theme="@style/Remote" android:usesCleartextTraffic="true">
+        <activity android:name=".RemoteActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="stateHidden|adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboard|keyboardHidden|navigation|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

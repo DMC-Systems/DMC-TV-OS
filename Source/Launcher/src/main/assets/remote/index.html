@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>DMC Remote</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DMC Remote">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#0a0a0c;--card:#1b1b20;--card2:#26262d;--line:#34343d;--text:#fff;--dim:#a6a6ae;--red:#e50914;--u:min(1vh,1.9vw);color-scheme:dark}
+@supports(height:1dvh){:root{--u:min(1dvh,1.9vw)}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--text);font:400 16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+body{position:fixed;inset:0;background:radial-gradient(120% 60% at 50% 0,#1a1a1f,var(--bg) 70%)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;touch-action:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+svg{display:block;width:1.6em;height:1.6em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .f{fill:currentColor}
+[hidden]{display:none!important}
+#app{height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;gap:calc(var(--u)*2.2);padding:calc(env(safe-area-inset-top) + 12px) 20px calc(env(safe-area-inset-bottom) + 14px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rnd{width:calc(var(--u)*8.4);height:calc(var(--u)*8.4);min-width:48px;min-height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;transition:transform .12s,background .12s;flex:none}
+.on,.rnd:active{transform:scale(.93);background:var(--card2)}
+#pwr{color:var(--red)}
+#stat{min-width:0;text-align:center}
+#stat b{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap}
+#stat i{width:8px;height:8px;border-radius:50%;background:#e8a33d;transition:background .2s;flex:none}
+.ok #stat i{background:#3ecf73}.off #stat i{background:var(--red)}
+#where{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.test #where{display:inline-block;margin-top:2px;background:#e8a33d;color:#17120a;font-weight:700;border-radius:6px;padding:1px 8px}
+main{flex:1;min-height:0;display:grid;place-items:center;position:relative;transition:opacity .2s}
+.wait main,.wait .row,.wait #tabs{opacity:.38}
+#pad{position:relative;width:min(100%,calc(var(--u)*46),360px);aspect-ratio:1;border-radius:50%;background:linear-gradient(160deg,#2a2a31,#17171b);box-shadow:0 18px 50px #0009,inset 0 1px 0 #ffffff14;transition:transform .14s}
+#pad .in{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+#pad .q{position:absolute;inset:0;transition:background .12s}
+#pad .q svg{position:absolute;width:11%;height:11%;stroke-width:2.6;color:#e9e9ee}
+#pu{clip-path:polygon(50% 50%,0 0,100% 0)}#pd{clip-path:polygon(50% 50%,0 100%,100% 100%)}#pl{clip-path:polygon(50% 50%,0 0,0 100%)}#pr{clip-path:polygon(50% 50%,100% 0,100% 100%)}
+#pu svg{left:44.5%;top:7%}#pd svg{left:44.5%;bottom:7%}#pl svg{left:7%;top:44.5%}#pr svg{right:7%;top:44.5%}
+#pad .q.on{transform:none;background:#ffffff1c}
+#pu.on svg,#pd.on svg,#pl.on svg,#pr.on svg{color:var(--red)}
+#po{position:absolute;inset:27.5%;border-radius:50%;background:radial-gradient(circle at 50% 30%,#232329,#111114);box-shadow:0 0 0 2px #0a0a0c,inset 0 0 0 1px #ffffff14;font-weight:600;font-size:calc(var(--u)*3);letter-spacing:.06em;transition:transform .12s,background .12s,box-shadow .12s}
+#po.on{transform:scale(.95);background:#1a1a1f;box-shadow:0 0 0 2px var(--red)}
+#touch{width:100%;height:100%;display:flex;flex-direction:column;gap:10px}
+#tp{flex:1;border-radius:28px;background:linear-gradient(170deg,#222228,#151518);box-shadow:inset 0 0 0 1px #ffffff12;position:relative;touch-action:none;overflow:hidden}
+#tp:before{content:"";position:absolute;right:12px;top:22%;bottom:22%;width:4px;border-radius:2px;background:#ffffff1f}
+#dot{position:absolute;width:64px;height:64px;margin:-32px;border-radius:50%;background:radial-gradient(#ffffff30,#fff0 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+.mb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mb button{height:calc(var(--u)*7.5);min-height:46px;border-radius:18px;background:var(--card);display:grid;place-items:center;transition:background .12s,transform .12s}
+.mb button.on{transform:scale(.97)}
+#apps{width:100%;height:100%;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:16px 10px;align-content:start;padding:6px 0;touch-action:pan-y;scrollbar-width:none}
+#apps button{touch-action:pan-y;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;color:#d8d8de;min-width:0;transition:transform .12s}
+#apps button:active{transform:scale(.94)}
+#apps img,#apps .no{width:60px;height:60px;border-radius:16px;background:var(--card)}
+#apps span{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;transition:opacity .2s}
+.row.nav .rnd{width:calc(var(--u)*10.4);height:calc(var(--u)*10.4);min-width:56px;min-height:56px;font-size:19px}
+.pill{flex:1;display:flex;height:calc(var(--u)*8.6);min-height:50px;border-radius:99px;background:var(--card);overflow:hidden;position:relative}
+.pill button{flex:1;display:grid;place-items:center;transition:background .12s}
+.pill button.on{transform:none}
+#vl{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 0;transform:scaleX(0);background:var(--red);transition:transform .2s;pointer-events:none}
+.mute #mt{color:var(--red)}
+#tabs{display:flex;background:var(--card);border-radius:22px;padding:5px;position:relative;transition:opacity .2s}
+#tabs button{flex:1;height:44px;border-radius:17px;display:grid;place-items:center;color:var(--dim);transition:color .15s,background .15s}
+#tabs button[aria-selected=true]{background:var(--card2);color:#fff;box-shadow:inset 0 -2px 0 var(--red)}
+#kbt.live{color:var(--red);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.sheet{position:fixed;inset:0;background:#0a0a0cf2;display:flex;flex-direction:column;z-index:5;animation:in .18s ease-out;padding:calc(env(safe-area-inset-top) + 18px) 20px calc(env(safe-area-inset-bottom) + 18px)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.box{width:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+input{width:100%;font:inherit;font-size:18px;color:#fff;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;-webkit-user-select:text;user-select:text;outline:0}
+input:focus{border-color:#fff}
+.btn{height:52px;border-radius:16px;background:var(--card2);display:grid;place-items:center;flex:1;font-weight:600;transition:transform .12s}
+.btn:active{transform:scale(.97)}.btn.red{background:var(--red)}
+.btns{display:flex;gap:10px}.box>.btn{flex:none;width:100%}
+#pair{justify-content:center;text-align:center;background:radial-gradient(120% 60% at 50% 0,#1f1416,var(--bg) 70%)}
+#pair img{width:84px;height:84px;border-radius:22px;margin:0 auto}
+#pair h1{font-size:23px;font-weight:650}
+#pair p{color:var(--dim);font-size:15px}
+#pin{text-align:center;font-size:34px;letter-spacing:.32em;text-indent:.32em;font-weight:600;padding:14px 0;font-variant-numeric:tabular-nums}
+#perr{color:#ff7a80!important;min-height:1.4em}
+#note{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translate(-50%,20px);background:#33333c;border-radius:14px;padding:11px 16px;font-size:14px;max-width:88vw;opacity:0;pointer-events:none;transition:.2s;z-index:9;text-align:center}
+#note.in{opacity:1;transform:translate(-50%,0)}
+#hap{position:fixed;left:-99px;top:0;opacity:0;pointer-events:none}
+@media (orientation:landscape) and (max-height:560px){
+:root{--u:min(1.55vh,1vw)}
+#app{max-width:900px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr auto;gap:8px 28px;padding-left:calc(env(safe-area-inset-left) + 20px);padding-right:calc(env(safe-area-inset-right) + 20px)}
+main{grid-column:1;grid-row:1/5}#pad{width:min(100%,86vh)}header,.row,#tabs{grid-column:2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="wait">
+<div id="app">
+<header>
+<button class="rnd" id="pwr" aria-label="Ein, Standby und Ausschalten"><svg viewBox="0 0 24 24"><path d="M12 3v8M6.5 6.5a8 8 0 1 0 11 0"/></svg></button>
+<div id="stat" role="status"><b><i></i><span id="st">Verbinde …</span></b><span id="where"></span></div>
+<button class="rnd" id="kbt" aria-label="Tastatur"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10.2 10h.01M13.8 10h.01M17.5 10h.01M8 14h8"/></svg></button>
+</header>
+<main>
+<div id="pad"><div class="in">
+<button class="q" id="pu" data-k="up" data-r aria-label="Hoch"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+<button class="q" id="pl" data-k="left" data-r aria-label="Links"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="q" id="pr" data-k="right" data-r aria-label="Rechts"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="q" id="pd" data-k="down" data-r aria-label="Runter"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+</div><button id="po" data-k="ok">OK</button></div>
+<div id="touch" hidden><div id="tp" aria-label="Touchpad"><div id="dot"></div></div>
+<div class="mb"><button data-c="1" aria-label="Linksklick"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 3v7M6 10h12"/><path class="f" stroke="none" d="M11 4.2V9H7V9a5 5 0 0 1 4-4.8z"/></svg></button><button data-c="2" aria-label="Rechtsklick"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 3v7M6 10h12"/><path class="f" stroke="none" d="M13 4.2V9h4a5 5 0 0 0-4-4.8z"/></svg></button></div></div>
+<div id="apps" hidden></div>
+</main>
+<div class="row nav">
+<button class="rnd" data-k="back" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6M4 12h16"/></svg></button>
+<button class="rnd" data-k="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.500 1.500H14v-6h-4v6H5.500A1.500 1.500 0 0 1 4 19z"/></svg></button>
+<button class="rnd" data-k="menu" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+</div>
+<div class="row">
+<div class="pill"><button data-k="voldown" data-r aria-label="Leiser"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button data-k="mute" id="mt" aria-label="Stumm"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></svg></button><button data-k="volup" data-r aria-label="Lauter"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><div id="vl"></div></div>
+<div class="pill"><button data-k="rew" aria-label="Zurückspulen"><svg viewBox="0 0 24 24"><path class="f" d="M11 7l-7 5 7 5zM20 7l-7 5 7 5z"/></svg></button><button data-k="play" aria-label="Wiedergabe und Pause"><svg viewBox="0 0 24 24"><path class="f" d="M5 6l8 6-8 6z"/><path d="M16.500 6.500v11M20 6.500v11"/></svg></button><button data-k="fwd" aria-label="Vorspulen"><svg viewBox="0 0 24 24"><path class="f" d="M13 7l7 5-7 5zM4 7l7 5-7 5z"/></svg></button></div>
+</div>
+<div id="tabs" role="tablist">
+<button role="tab" data-t="pad" aria-selected="true" aria-label="Steuerkreuz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></button>
+<button role="tab" data-t="touch" aria-selected="false" aria-label="Touchpad"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 15h18M12 15v5"/></svg></button>
+<button role="tab" data-t="apps" aria-selected="false" aria-label="Apps"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.800"/></svg></button>
+</div>
+</div>
+
+<div class="sheet" id="kb" hidden><div class="box">
+<input id="tx" aria-label="Text für den Fernseher" placeholder="Text eingeben" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+<div class="btns"><button class="btn" id="kx" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="btn" id="kd" aria-label="Zeichen löschen"><svg viewBox="0 0 24 24"><path d="M9 5h11v14H9l-6-7zM12 9.500l5 5M17 9.500l-5 5"/></svg></button><button class="btn red" id="ke" aria-label="Bestätigen"><svg viewBox="0 0 24 24"><path d="M20 6v5a3 3 0 0 1-3 3H5M9 10l-4 4 4 4"/></svg></button></div>
+</div></div>
+
+<div class="sheet" id="pw" hidden><div class="box" style="margin:auto">
+<button class="btn" id="pwa">Standby</button><button class="btn red" id="pwo">Herunterfahren</button><button class="btn" id="pwx">Abbrechen</button>
+<p id="pwh" hidden style="color:var(--dim);font-size:14px;text-align:center">Danach startet die Switch nur wieder mit dem RCM Loader.</p>
+</div></div>
+
+<div class="sheet" id="pair" hidden><div class="box">
+<img src="/icon-192.png" alt="">
+<h1>Code vom Fernseher</h1>
+<input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" aria-label="Sechsstelliger Kopplungscode">
+<p id="perr" role="alert"></p>
+<p id="pios" hidden>Tipp: erst Teilen, „Zum Home-Bildschirm“, dann die App dort koppeln.</p>
+<button class="btn" id="psh">Code erneut anzeigen</button>
+</div></div>
+<div id="note" role="status"></div>
+<label id="hap" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},B=document.body,ws=null,tries=0,timer=0,pongAt=0,state={},ready=false,asked=false;
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),alone=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches||/DMCRemote/.test(ua);
+var mem={};function load(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}}
+function keep(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){mem[k]=v}}
+var hash=(location.hash.match(/^#(\d{6})$/)||[])[1]||'';
+if(location.hash)history.replaceState(null,'',location.pathname);
+addEventListener('hashchange',function(){var p=(location.hash.match(/^#(\d{6})$/)||[])[1];if(location.hash)history.replaceState(null,'',location.pathname);if(p&&!$('pair').hidden)send({t:'pin',pin:p})});
+function name(){var m=ua.match(/Android[^;)]*;\s*([^;)]+?)(?:\s+Build|[;)])/);if(/iPhone/.test(ua))return'iPhone';if(ios)return'iPad';if(m&&m[1].length>1&&m[1]!=='wv')return m[1];return/Android/.test(ua)?'Android-Smartphone':'Browser'}
+
+/* Verbindung */
+function send(o){if(ws&&ws.readyState===1){ws.send(JSON.stringify(o));return true}return false}
+function cls(c){B.classList.remove('ok','off','wait');if(c==='ok')B.classList.add('ok');else B.classList.add('wait',c)}
+function connect(){
+ clearTimeout(timer);if(ws){ws.onclose=ws.onmessage=ws.onopen=null;try{ws.close()}catch(e){}}
+ var s=ws=new WebSocket('ws://'+location.host+'/ws');ready=false;
+ var slow=setTimeout(function(){if(s.readyState!==1)s.close()},4000);
+ s.onopen=function(){clearTimeout(slow);pongAt=Date.now();send({t:'hello',token:load('token')||'',name:name()})};
+ s.onmessage=function(e){pongAt=Date.now();var m;try{m=JSON.parse(e.data)}catch(x){return}on(m)};
+ s.onclose=function(){clearTimeout(slow);if(s!==ws)return;ready=false;release();tries++;cls(tries>2?'off':'w');$('st').textContent=tries>2?'Nicht verbunden':'Verbinde …';timer=setTimeout(connect,Math.min(2500,250*tries))};
+}
+setInterval(function(){if(document.hidden||!ws||ws.readyState!==1)return;if(Date.now()-pongAt>7000)return ws.close();send({t:'ping'})},3000);
+document.addEventListener('visibilitychange',function(){if(document.hidden)release();else if(!ws||ws.readyState!==1||Date.now()-pongAt>4000){tries=0;connect()}else send({t:'ping'})});
+addEventListener('online',function(){tries=0;connect()});
+function where(m){B.classList.toggle('test',!!m.test);$('where').textContent=m.test?'TESTUMGEBUNG · '+m.device:m.device}
+function apply(m){for(var k in m)state[k]=m[k];$('vl').style.transform='scaleX('+(state.vol||0)/100+')';B.classList.toggle('mute',!!state.mute);$('kbt').classList.toggle('live',!!state.input);$('st').textContent=state.on===false?'Standby':'DMC TV OS'}
+function on(m){switch(m.t){
+ case'pair':where(m);cls('w');$('st').textContent='Nicht gekoppelt';$('pair').hidden=false;$('pios').hidden=!(ios&&!alone);if(hash){send({t:'pin',pin:hash});hash=''}else{keep('token',null);if(!asked&&!document.hidden){asked=true;send({t:'show'})}}break;
+ case'paired':keep('token',m.token);break;
+ case'welcome':tries=0;ready=true;where(m);apply(m);cls('ok');if(!$('pair').hidden){$('pair').hidden=true;$('pin').blur();buzz(20)}if(tab==='apps')send({t:'apps'});break;
+ case'state':apply(m);break;
+ case'apps':apps(m.list);break;
+ case'note':note(m.text);break;
+ case'removed':keep('token',null);break;
+ case'error':$('pin').value='';$('perr').textContent=m.code==='wrong'?'Falscher Code. Noch '+m.left+(m.left===1?' Versuch.':' Versuche.'):m.code==='locked'?'Zu viele Versuche. Neuer Code in '+m.seconds+' Sekunden.':'Der Code ist abgelaufen. Am Fernseher steht ein neuer.';buzz(40)}}
+function note(t){$('note').textContent=t;$('note').classList.add('in');clearTimeout(note.t);note.t=setTimeout(function(){$('note').classList.remove('in')},2600)}
+
+/* Haptik: Android per Vibration, neuere iPhones ueber den Systemschalter */
+function buzz(n){if(navigator.vibrate){navigator.vibrate(n||9);return}if(ios)try{$('hap').click()}catch(e){}}
+
+/* Tasten mit Wiederholung beim Halten */
+var held=null;
+function release(){if(!held)return;clearTimeout(held.a);clearInterval(held.b);held.el.classList.remove('on');held=null}
+function hit(k){return ready&&send({t:'key',k:k})}
+function press(el){release();el.classList.add('on');buzz();var k=el.dataset.k;if(!hit(k)&&!ready)note('Nicht verbunden');held={el:el};
+ if('r'in el.dataset)held.a=setTimeout(function(){if(held)held.b=setInterval(function(){if(!hit(k))release()},90)},380)}
+document.querySelectorAll('[data-k]').forEach(function(el){
+ el.addEventListener('pointerdown',function(e){e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(x){}press(el)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){el.addEventListener(n,function(){if(held&&held.el===el)release()})});
+ el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();if(!e.repeat){press(el);release()}}});
+ el.addEventListener('click',function(e){if(e.detail===0&&e.pointerType===''&&!e.isTrusted){press(el);release()}});
+});
+addEventListener('contextmenu',function(e){e.preventDefault()});
+addEventListener('gesturestart',function(e){e.preventDefault()});
+/* Echte Tastatur, z. B. am Tablet */
+var map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Enter:'ok',Escape:'back',Backspace:'back'};
+addEventListener('keydown',function(e){if(/INPUT/.test(e.target.tagName)||!$('pair').hidden||e.ctrlKey||e.metaKey)return;var k=map[e.key];if(k){e.preventDefault();hit(k)}});
+
+/* Bereiche */
+var tab='pad';
+function show(t){tab=t;['pad','touch','apps'].forEach(function(x){$(x).hidden=x!==t});document.querySelectorAll('[data-t]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});if(t==='apps')send({t:'apps'});keep('tab',t)}
+document.querySelectorAll('[data-t]').forEach(function(b){b.addEventListener('click',function(){buzz(6);show(b.dataset.t)})});
+function apps(l){var g=$('apps');g.textContent='';l.forEach(function(a){var b=document.createElement('button'),s=document.createElement('span'),i=document.createElement(a.icon?'img':'div');if(a.icon){i.src=a.icon;i.alt=''}else i.className='no';s.textContent=a.name;b.append(i,s);b.addEventListener('click',function(){buzz();send({t:'launch',id:a.id})});g.append(b)})}
+
+/* Touchpad: ein Finger bewegt, Tippen klickt, zwei Finger scrollen, zwei Finger tippen = Rechtsklick, rechter Rand scrollt */
+var tp=$('tp'),pts=new Map(),mv={x:0,y:0},sc={x:0,y:0},frame=0,moved=0,most=0,t0=0,strip=false,scrolled=false;
+function flush(){frame=0;if(mv.x||mv.y){send({t:'move',x:+mv.x.toFixed(1),y:+mv.y.toFixed(1)});mv.x=mv.y=0}if(sc.x||sc.y){send({t:'scroll',x:+sc.x.toFixed(1),y:+sc.y.toFixed(1)});sc.x=sc.y=0;scrolled=true}}
+function plan(){if(!frame)frame=requestAnimationFrame(flush)}
+function dot(e){var r=tp.getBoundingClientRect();$('dot').style.left=e.clientX-r.left+'px';$('dot').style.top=e.clientY-r.top+'px';$('dot').style.opacity=1}
+tp.addEventListener('pointerdown',function(e){e.preventDefault();try{tp.setPointerCapture(e.pointerId)}catch(x){}if(!pts.size){moved=0;most=0;t0=e.timeStamp;scrolled=false;var r=tp.getBoundingClientRect();strip=e.clientX>r.right-36}pts.set(e.pointerId,{x:e.clientX,y:e.clientY,t:e.timeStamp});most=Math.max(most,pts.size);dot(e)});
+tp.addEventListener('pointermove',function(e){var p=pts.get(e.pointerId);if(!p)return;var dx=e.clientX-p.x,dy=e.clientY-p.y,dt=Math.max(1,e.timeStamp-p.t);p.x=e.clientX;p.y=e.clientY;p.t=e.timeStamp;moved+=Math.abs(dx)+Math.abs(dy);dot(e);if(moved<5)return;
+ if(pts.size>1||strip||most>1){var n=strip?1:Math.max(2,pts.size);if(!strip)sc.x+=dx*2.4/n;sc.y+=dy*2.4/n*(strip?-1.6:1)}
+ else{var v=Math.hypot(dx,dy)/dt,a=1.5+Math.min(3.2,v*2.2);mv.x+=dx*a;mv.y+=dy*a}plan()});
+function up(e){if(!pts.delete(e.pointerId)||pts.size)return;$('dot').style.opacity=0;if(frame){cancelAnimationFrame(frame);flush()}if(scrolled)send({t:'scroll',end:true});
+ if(e.type==='pointerup'&&moved<9&&e.timeStamp-t0<(most>1?400:300)&&!strip){buzz();send({t:'click',b:most>1?2:1})}}
+tp.addEventListener('pointerup',up);tp.addEventListener('pointercancel',up);
+document.querySelectorAll('[data-c]').forEach(function(b){b.addEventListener('pointerdown',function(e){e.preventDefault();b.classList.add('on');buzz();send({t:'click',b:+b.dataset.c})});['pointerup','pointercancel','pointerleave'].forEach(function(n){b.addEventListener(n,function(){b.classList.remove('on')})})});
+
+/* Tastatur: uebertraegt nur die Aenderung, dadurch funktionieren auch Autokorrektur und Diktat */
+var tx=$('tx'),last=[],comp=false;
+var seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter('de',{granularity:'grapheme'}):null;
+function chars(s){return seg?Array.from(seg.segment(s),function(x){return x.segment}):Array.from(s)}
+function sync(){var n=chars(tx.value),i=0;while(i<n.length&&i<last.length&&n[i]===last[i])i++;var del=last.length-i,s=n.slice(i).join('');if(del||s)send({t:'text',del:del,s:s});last=n}
+function kbd(o){$('kb').hidden=!o;tx.value='';last=[];if(o)tx.focus();else tx.blur()}
+$('kbt').addEventListener('click',function(){buzz(6);kbd(true)});$('kx').addEventListener('click',function(){kbd(false)});
+tx.addEventListener('input',sync);
+function enter(){buzz();send({t:'key',k:'enter'});kbd(false)}
+$('ke').addEventListener('click',enter);
+$('kd').addEventListener('click',function(){buzz();var c=chars(tx.value);if(c.length){tx.value=c.slice(0,-1).join('');sync()}else send({t:'text',del:1,s:''});tx.focus()});
+tx.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();enter()}else if(e.key==='Backspace'&&!tx.value)send({t:'text',del:1,s:''});else if(e.key==='Escape')kbd(false)});
+
+/* Ein und aus */
+var arm=false;function pw(o){$('pw').hidden=!o;arm=false;$('pwh').hidden=true;$('pwo').textContent='Herunterfahren'}
+$('pwr').addEventListener('click',function(){buzz();if(!ready)return;if(state.on===false)send({t:'power',a:'wake'});else pw(true)});
+$('pwa').addEventListener('click',function(){buzz();send({t:'power',a:'standby'});pw(false)});
+$('pwx').addEventListener('click',function(){pw(false)});
+$('pwo').addEventListener('click',function(){buzz(20);if(!arm){arm=true;$('pwh').hidden=false;$('pwo').textContent='Wirklich herunterfahren?';return}send({t:'power',a:'off'});pw(false)});
+
+/* Kopplung */
+$('pin').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,6);$('perr').textContent='';if(this.value.length===6)send({t:'pin',pin:this.value})});
+$('psh').addEventListener('click',function(){buzz();send({t:'show'});$('pin').focus()});
+
+/* Schnittstelle der Android-App: Zurueck-Geste und Lautstaerketasten */
+window.dmcBack=function(){if(!$('kb').hidden){kbd(false);return 1}if(!$('pw').hidden){pw(false);return 1}return 0};
+window.dmcKey=function(k){hit(k)};
+var t=load('tab');if(t==='touch'||t==='apps')show(t);
+connect();
+})();
+</script>
+</body>
+</html>

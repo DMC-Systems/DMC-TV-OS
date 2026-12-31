@@ -1,0 +1,15 @@
+<resources>
+    <color name="ic_bg">#0A0A0C</color>
+    <string name="power_service">Ermöglicht Standby, Neustart und Herunterfahren aus dem DMC-Power-Menü sowie die Bedienung mit gekoppelten Smartphones im Heimnetz (Tasten, Mauszeiger, Texteingabe). Der DMC GameMapper übersetzt Controller-Tasten in Touch-Eingaben und erkennt dafür die App im Vordergrund. Der Dienst liest keine Bildschirminhalte.</string>
+    <style name="Dmc" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ic_bg</item>
+        <item name="android:colorAccent">#E50914</item>
+        <item name="android:colorPrimary">#0A0A0C</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowDisablePreview">false</item>
+        <item name="android:windowSplashScreenBackground" xmlns:tools="http://schemas.android.com/tools" tools:targetApi="31">@color/ic_bg</item>
+    </style>
+    <style name="DmcClear" parent="android:Theme.Translucent.NoTitleBar">
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

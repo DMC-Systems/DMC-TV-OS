@@ -1,0 +1,6 @@
+# DMC WLAN-Update. Braucht Root, um Apps und DMC-Systemdateien zu ersetzen, und nimmt nur signierte Auftraege an.
+service dmc_updated /product/bin/dmc_updated
+    class late_start
+    user root
+    group root inet
+    seclabel u:r:su:s0

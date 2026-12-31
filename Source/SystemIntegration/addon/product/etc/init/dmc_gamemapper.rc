@@ -1,0 +1,9 @@
+# DMC GameMapper Touch-Dienst. Laeuft ohne Root-Benutzer, nur mit Zugriff auf /dev/uinput (Gruppe uhid)
+# und auf die virtuelle Maus des Joy-Con-Dienstes (Gruppe input).
+service dmc_touchd /product/bin/dmc_touchd
+    class late_start
+    user nobody
+    group uhid input
+    seclabel u:r:su:s0
+    task_profiles ProcessCapacityHigh MaxPerformance
+    oom_score_adjust -800
